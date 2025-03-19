@@ -2,6 +2,7 @@ import javax.swing.*;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -110,7 +111,11 @@ public class Panel extends JPanel {
     }
 
     private void createLabel(JLabel label, String imageUrl, String content) {
-        ImageIcon labelImageIcon = new ImageIcon(imageUrl);
+        ImageIcon labelImageIcon = new ImageIcon(getClass().getResource(imageUrl));
+        File file = new File(imageUrl);
+        if (!file.exists()) {
+            System.out.println("Ảnh không tồn tại!");
+        }
         Image img = labelImageIcon.getImage().getScaledInstance(48, 48, Image.SCALE_SMOOTH);
         label.setIcon(new ImageIcon(img));
         label.setText(content);
@@ -123,7 +128,7 @@ public class Panel extends JPanel {
     }
 
     private void createButton(JButton button, String imageUrl) {
-        ImageIcon buttonImageIcon = new ImageIcon(imageUrl);
+        ImageIcon buttonImageIcon = new ImageIcon(getClass().getResource(imageUrl));
         Image buttonBackImage = buttonImageIcon.getImage().getScaledInstance(56, 56, Image.SCALE_SMOOTH);
         button.setIcon(new ImageIcon(buttonBackImage));
         button.setBackground(Color.WHITE);
