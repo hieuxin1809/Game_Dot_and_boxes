@@ -39,10 +39,13 @@ public class Panel extends JPanel {
         createLabel(secondPlayerScore, "res/images/computer_icon_2.png", "0");
 
         JPanel gameFrame = new JPanel();
-        gameFrame.setBackground(Color.BLACK);
+        gameFrame.setBackground(Color.WHITE);
         gameFrame.setBounds(10, 100, 970, 580);
         gameFrame.setLayout(null);
-        createGameFrame("Small", gameFrame);
+        // createGameFrame("Small", gameFrame);
+        // createGameFrame("Medium", gameFrame);
+        // createGameFrame("Large", gameFrame);
+        createGameFrame("Extra Large", gameFrame);
 
         this.add(backButton);
         this.add(settingButton);
@@ -61,16 +64,13 @@ public class Panel extends JPanel {
         boardSizes.add(new ArrayList<>(Arrays.asList(8, 6))); // Large
         boardSizes.add(new ArrayList<>(Arrays.asList(11, 9))); // Extra Large
 
+        // 970 - 580
         JPanel gamePanel = new JPanel();
 
         int rows = 0, cols = 0, sizeOfOneEle = 50; // Kích thước mặc định
-        switch (boardSize) {
-            case "Small":        
-                gamePanel.setBounds(110,40,750,500);
-                gamePanel.setBackground(Color.WHITE);
-    
-                gameFrame.add(gamePanel);
 
+        switch (boardSize) {
+            case "Small":
                 cols = boardSizes.get(0).get(0);
                 rows = boardSizes.get(0).get(1);
                 sizeOfOneEle = 250;
@@ -78,32 +78,45 @@ public class Panel extends JPanel {
             case "Medium":
                 cols = boardSizes.get(1).get(0);
                 rows = boardSizes.get(1).get(1);
+                sizeOfOneEle = 130;
                 break;
             case "Large":
                 cols = boardSizes.get(2).get(0);
                 rows = boardSizes.get(2).get(1);
+                sizeOfOneEle = 90;
                 break;
             case "Extra Large":
                 cols = boardSizes.get(3).get(0);
                 rows = boardSizes.get(3).get(1);
+                sizeOfOneEle = 60;
                 break;
         }
+        int width = sizeOfOneEle * cols;
+        int height = sizeOfOneEle * rows;
 
-        // // Xóa tất cả nội dung cũ của gamePanel
+        gamePanel.setBounds((gameFrame.getWidth() - width) / 2, (gameFrame.getHeight() - height) / 2, width, height);
+        gamePanel.setBackground(Color.WHITE);
+
+        // // // Xóa tất cả nội dung cũ của gamePanel
         gamePanel.removeAll();
         gamePanel.setLayout(new GridLayout(rows, cols, 0, 0)); // GridLayout cho bảng
-        
+
         // // Thêm các ô vuông vào bảng
         for (int i = 0; i < rows * cols; i++) {
             JPanel cell = new JPanel();
-            cell.setPreferredSize(new Dimension(sizeOfOneEle, sizeOfOneEle));
             cell.setBorder(BorderFactory.createLineBorder(Color.BLACK));
-            cell.setBackground(Color.LIGHT_GRAY);
+            cell.setBackground(Color.WHITE);
             gamePanel.add(cell);
         }
 
+        OverlayPanel overlay = new OverlayPanel(rows, cols, sizeOfOneEle);
+        overlay.setBounds((gameFrame.getWidth() - width) / 2, (gameFrame.getHeight() - height) / 2, width, height);
+
         gamePanel.revalidate();
         gamePanel.repaint();
+
+        gameFrame.add(gamePanel);
+        gameFrame.add(overlay);
 
         gameFrame.revalidate();
         gameFrame.repaint();
@@ -123,7 +136,7 @@ public class Panel extends JPanel {
     }
 
     private void createButton(JButton button, String imageUrl) {
-        ImageIcon buttonImageIcon = new ImageIcon(imageUrl);
+        ImageIcon buttonImageIcon = new ImageIcon(getClass().getResource(imageUrl));
         Image buttonBackImage = buttonImageIcon.getImage().getScaledInstance(56, 56, Image.SCALE_SMOOTH);
         button.setIcon(new ImageIcon(buttonBackImage));
         button.setBackground(Color.WHITE);
@@ -159,5 +172,33 @@ public class Panel extends JPanel {
         // button.addActionListener(e -> {
 
         // });
+    }
+}
+
+class OverlayPanel extends JPanel {
+    private int rows, cols, cellSize;
+
+    public OverlayPanel(int rows, int cols, int cellSize) {
+        this.rows = rows;
+        this.cols = cols;
+        this.cellSize = cellSize;
+        this.setOpaque(false);
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        
+        g.setColor(Color.RED); // Màu của hình tròn
+        int dotSize = 10; // Đường kính hình tròn
+
+        // Vẽ hình tròn đè lên tất cả các ô tại giao điểm
+        for (int i = 0; i <= rows; i++) {
+            for (int j = 0; j <= cols; j++) {
+                int x = j * cellSize - dotSize / 2;
+                int y = i * cellSize - dotSize / 2;
+                g.fillOval(x, y, dotSize, dotSize);
+            }
+        }
     }
 }
