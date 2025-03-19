@@ -18,6 +18,20 @@ public class Panel extends JPanel {
         this.setBackground(Color.WHITE);
         this.setLayout(null);
 
+        addComponent(width, height);
+
+        // JPanel gameFrame = new JPanel();
+        // gameFrame.setBounds(10, 100, 970, 580);
+
+        // createGameFrame("Extra Large", gameFrame);
+
+        GamePanel gamePanel = new GamePanel("Small");
+        gamePanel.setBounds(10, 100, 970, 580);
+
+        this.add(gamePanel);
+    }
+
+    private void addComponent(int width, int height) {
         JButton backButton = new JButton();
         backButton.setBounds(20, 20, 56, 56);
         createButton(backButton, "res/images/back_button.png");
@@ -39,23 +53,12 @@ public class Panel extends JPanel {
         secondPlayerScore.setBounds(width - 150, height - 48 - 56, 100, 56);
         createLabel(secondPlayerScore, "res/images/computer_icon_2.png", "0");
 
-        JPanel gameFrame = new JPanel();
-        gameFrame.setBackground(Color.WHITE);
-        gameFrame.setBounds(10, 100, 970, 580);
-        gameFrame.setLayout(null);
-        // createGameFrame("Small", gameFrame);
-        // createGameFrame("Medium", gameFrame);
-        // createGameFrame("Large", gameFrame);
-        createGameFrame("Extra Large", gameFrame);
-
         this.add(backButton);
         this.add(settingButton);
 
         this.add(playerTurnLabel);
         this.add(firstPlayerScore);
         this.add(secondPlayerScore);
-
-        this.add(gameFrame);
     }
 
     private void createGameFrame(String boardSize, JPanel gameFrame) {
