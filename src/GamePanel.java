@@ -23,7 +23,7 @@ public class GamePanel extends JPanel {
         this.setSize(970, 580);
         this.setLayout(null);
 
-        loadData("Large");
+        loadData("Small");
         generateGameBoard(panel);
 
     }
