@@ -11,25 +11,26 @@ public class Panel extends JPanel {
 
     private JLabel firstPlayerScoreLabel;
     private JLabel secondPlayerScoreLabel;
+    private App frame;
 
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
     }
 
-    public Panel(int width, int height) {
+    public Panel(int width, int height,App frame) {
         this.setBackground(Color.WHITE);
         this.setLayout(null);
-
-        addComponent(width, height);
+        addComponent(width, height,frame);
 
         GamePanel gamePanel = new GamePanel("Small", this);
         gamePanel.setBounds(10, 100, 970, 580);
         this.add(gamePanel);
     }
 
-    private void addComponent(int width, int height) {
+    private void addComponent(int width, int height,App frame) {
         JButton backButton = new JButton();
+        backButton.addActionListener(e-> frame.showScreen("Settings"));
         backButton.setBounds(20, 20, 56, 56);
         createButton(backButton, "res/images/back_button.png");
 
