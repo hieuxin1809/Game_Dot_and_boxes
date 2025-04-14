@@ -19,7 +19,7 @@ public class App extends JFrame{
 
         MainMenuScreen mainMenu = new MainMenuScreen(this);
         SettingsGame settings = new SettingsGame(this);
-        Panel gamePanel = new Panel(screen_width, screen_height);
+        Panel gamePanel = new Panel(screen_width, screen_height,this);
 
         mainPanel.add(mainMenu, "MainMenu");
         mainPanel.add(settings, "Settings");
@@ -32,6 +32,8 @@ public class App extends JFrame{
         cardLayout.show(mainPanel, name);
     }
     public static void main(String[] args) throws Exception {
+        System.out.println("Starting App...");
         new App();
+        System.out.println("App launched.");
     }
 }
