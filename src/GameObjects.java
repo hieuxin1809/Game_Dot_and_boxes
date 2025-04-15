@@ -7,6 +7,7 @@ class Line extends JPanel {
     public boolean isClicked = false;
     private boolean isHovered = false;
     private boolean isHorizontalLine;
+    private boolean isSelected = false;
 
     public Line(int positionX, int positionY, int width, int height, GamePanel gamePanel, int row, int col, boolean isHorizontalLine) {
         this.isHorizontalLine = isHorizontalLine;
@@ -29,7 +30,10 @@ class Line extends JPanel {
             public void mousePressed(MouseEvent e) {
                 isClicked = true;
                 repaint();
-                GamePanel.setIsSelectedLine(row, col, isHorizontalLine, gamePanel);
+                if(!isSelected) {
+                    GamePanel.setIsSelectedLine(row, col, isHorizontalLine, gamePanel);
+                }
+                isSelected = true;
             }
         });
     }
