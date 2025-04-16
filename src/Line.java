@@ -50,6 +50,13 @@ public class Line extends JPanel {
         updateSelectionStatus();
     }
 
+    public void setSelected(boolean selected) {
+        this.isSelected = selected;
+        this.isClicked = selected;
+        updateSelectionStatus();
+        repaint();
+    }
+
     private void updateSelectionStatus() {
         boolean[][] horizontalLines = gamePanel.getGameBoard().getHorizontalLines();
         boolean[][] verticalLines = gamePanel.getGameBoard().getVerticalLines();
@@ -93,4 +100,3 @@ public class Line extends JPanel {
         return col;
     }
 }
-

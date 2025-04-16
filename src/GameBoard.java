@@ -123,14 +123,86 @@ public class GameBoard {
         return scored;
     }
 
-    private void printData(String title, boolean[][] data) {
-        System.out.println(title + ":");
-        for (boolean[] row : data) {
-            for (boolean val : row) {
-                System.out.print(val ? "1 " : "0 ");
-            }
-            System.out.println();
+    public void undoMove(Move move, boolean scored) {
+        int row = move.getRow();
+        int col = move.getCol();
+        boolean isHorizontal = move.isHorizontal();
+
+        // Hoàn tác đường đã chọn
+        if (isHorizontal) {
+            isSelectedHorizontalLine[row][col] = false;
+        } else {
+            isSelectedVerticalLine[row][col] = false;
         }
+
+        // Hoàn tác điểm số và trạng thái ô vuông nếu có
+        if (scored) {
+            List<int[]> scoredSquares = checkScoredSquares(row, col, isHorizontal);
+            for (int[] square : scoredSquares) {
+                int r = square[0];
+                int c = square[1];
+                isSquareActivated[r][c] = false;
+                isFirstPlayerScore[r][c] = false;
+                if (isFirstPlayerTurn) {
+                    firstPlayerScore--;
+                } else {
+                    secondPlayerScore--;
+                }
+            }
+        }
+
+        // Hoàn tác lượt
+        if (!scored) {
+            toggleTurn();
+        }
+    }
+
+    public List<Move> getPossibleMoves() {
+        List<Move> moves = new ArrayList<>();
+        // Các đường ngang
+        for (int i = 0; i < isSelectedHorizontalLine.length; i++) {
+            for (int j = 0; j < isSelectedHorizontalLine[0].length; j++) {
+                if (!isSelectedHorizontalLine[i][j]) {
+                    moves.add(new Move(j, i, true));
+                }
+            }
+        }
+        // Các đường dọc
+        for (int i = 0; i < isSelectedVerticalLine.length; i++) {
+            for (int j = 0; j < isSelectedVerticalLine[0].length; j++) {
+                if (!isSelectedVerticalLine[i][j]) {
+                    moves.add(new Move(j, i, false));
+                }
+            }
+        }
+        return moves;
+    }
+
+    public GameBoard copy() {
+        GameBoard copy = new GameBoard("Small"); // Khởi tạo với kích thước mặc định tạm thời
+        copy.m = this.m;
+        copy.n = this.n;
+        copy.firstPlayerScore = this.firstPlayerScore;
+        copy.secondPlayerScore = this.secondPlayerScore;
+        copy.isFirstPlayerTurn = this.isFirstPlayerTurn;
+
+        // Khởi tạo các mảng với kích thước chính xác
+        copy.isSelectedHorizontalLine = new boolean[n + 1][m];
+        copy.isSelectedVerticalLine = new boolean[n][m + 1];
+        copy.isSquareActivated = new boolean[n][m];
+        copy.isFirstPlayerScore = new boolean[n][m];
+
+        // Sao chép dữ liệu
+        for (int i = 0; i < n + 1; i++) {
+            System.arraycopy(this.isSelectedHorizontalLine[i], 0, copy.isSelectedHorizontalLine[i], 0, m);
+        }
+        for (int i = 0; i < n; i++) {
+            System.arraycopy(this.isSelectedVerticalLine[i], 0, copy.isSelectedVerticalLine[i], 0, m + 1);
+            System.arraycopy(this.isSquareActivated[i], 0, copy.isSquareActivated[i], 0, m);
+            System.arraycopy(this.isFirstPlayerScore[i], 0, copy.isFirstPlayerScore[i], 0, m);
+        }
+
+        return copy;
     }
 
     private List<int[]> checkScoredSquares(int row, int col, boolean isHorizontal) {
@@ -152,7 +224,6 @@ public class GameBoard {
                         isSelectedVerticalLine[row][col] &&
                         isSelectedVerticalLine[row][col + 1]) {
                     scoredSquares.add(new int[]{row, col});
-                    System.out.println("Hoàn thành ô phía dưới: (" + row + ", " + col + ")");
                 }
             }
         } else {
@@ -163,7 +234,6 @@ public class GameBoard {
                         isSelectedVerticalLine[row][col - 1] &&
                         isSelectedVerticalLine[row][col]) {
                     scoredSquares.add(new int[]{row, col - 1});
-                    System.out.println("Hoàn thành ô bên trái: (" + row + ", " + (col - 1) + ")");
                 }
             }
             // Kiểm tra ô vuông bên phải (nếu tồn tại)
@@ -173,7 +243,6 @@ public class GameBoard {
                         isSelectedVerticalLine[row][col] &&
                         isSelectedVerticalLine[row][col + 1]) {
                     scoredSquares.add(new int[]{row, col});
-                    System.out.println("Hoàn thành ô bên phải: (" + row + ", " + col + ")");
                 }
             }
         }

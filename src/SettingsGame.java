@@ -105,7 +105,6 @@ public class SettingsGame extends JPanel {
         optionLabel.setFont(new Font("Lisboa Hebrew Ultra Bold", Font.BOLD, 24));
         optionLabel.setBounds(335, y + 40, 330, 60);
         optionLabel.setBackground(Color.WHITE);
-     //   optionLabel.setOpaque(true);
         this.add(optionLabel);
 
         // Xử lý thay đổi giá trị khi nhấn nút
