@@ -48,7 +48,6 @@ public class GamePanel extends JPanel {
                 }
             }
         }
-
         // Tạo các chấm
         for (int i = 0; i <= n; i++) {
             for (int j = 0; j <= m; j++) {
@@ -63,8 +62,15 @@ public class GamePanel extends JPanel {
     public void applyMove(Move move) {
         boolean scored = gameBoard.applyMove(move);
         if (scored) {
+            if(Panel.isFirstPlayerTurn) {
+                Panel.firstPlayerScore++;
+            } else {
+                Panel.secondPlayerScore++;
+            }
             panel.updatePlayerScoreLabel();
             System.out.println(gameBoard.getFirstPlayerScore() + " : " + gameBoard.getSecondPlayerScore());
+        } else {
+            Panel.toggleTurn(panel);
         }
         repaint();
     }

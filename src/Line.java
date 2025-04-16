@@ -40,7 +40,6 @@ public class Line extends JPanel {
                     isClicked = true;
                     isSelected = true;
                     Move move = new Move(col, row, isHorizontalLine);
-                    System.out.println(move.toString());
                     gamePanel.applyMove(move);
                     repaint();
                 }
