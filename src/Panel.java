@@ -23,7 +23,7 @@ public class Panel extends JPanel {
         this.setLayout(null);
         addComponent(width, height,frame);
 
-        GamePanel gamePanel = new GamePanel("Small", this);
+        GamePanel gamePanel = new GamePanel("Medium", this);
         gamePanel.setBounds(10, 100, 970, 580);
         this.add(gamePanel);
     }
