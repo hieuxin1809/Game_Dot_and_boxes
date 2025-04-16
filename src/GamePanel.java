@@ -8,12 +8,12 @@ public class GamePanel extends JPanel {
     private int default_dy;
     private GameBoard gameBoard;
     private Panel panel;
-    private Bot bot;
+    private AlphaBetaBot bot;
 
     public GamePanel(String boardSize, Panel panel) {
         this.panel = panel;
         this.gameBoard = new GameBoard(boardSize);
-        this.bot = new Bot(); // Khởi tạo bot
+        this.bot = new AlphaBetaBot(); // Khởi tạo bot
         this.setBackground(Color.WHITE);
         this.setSize(970, 580);
         this.setLayout(null);
@@ -65,12 +65,11 @@ public class GamePanel extends JPanel {
     public void applyMove(Move move) {
         boolean scored = gameBoard.applyMove(move);
         if (scored) {
-            if (Panel.isFirstPlayerTurn) {
-                Panel.firstPlayerScore++;
-            } else {
-                Panel.secondPlayerScore++;
-            }
+            // Cập nhật điểm số dựa trên GameBoard
+            Panel.firstPlayerScore = gameBoard.getFirstPlayerScore();
+            Panel.secondPlayerScore = gameBoard.getSecondPlayerScore();
             panel.updatePlayerScoreLabel();
+            System.out.println("Điểm số (Panel): Người chơi 1 = " + Panel.firstPlayerScore + ", Bot = " + Panel.secondPlayerScore);
         } else {
             Panel.toggleTurn(panel);
         }
