@@ -1,9 +1,11 @@
 import javax.swing.*;
+import java.awt.*;
 
 public class App extends JFrame{
+    private CardLayout cardLayout;
+    private JPanel mainPanel;
     private final int screen_width = 1000;
     private final int screen_height = 800;
-    private Panel panel = new Panel(screen_width, screen_height);
     
     public App() {
         this.setTitle("Dots and Boxes");
@@ -12,12 +14,28 @@ public class App extends JFrame{
         this.setResizable(false);
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
 
-        this.add(panel);
+        cardLayout = new CardLayout();
+        mainPanel = new JPanel(cardLayout);
 
+        MainMenuScreen mainMenu = new MainMenuScreen(this);
+        SettingsGame settings = new SettingsGame(this);
+        Panel gamePanel = new Panel(screen_width, screen_height,this);
+
+        mainPanel.add(mainMenu, "MainMenu");
+        mainPanel.add(settings, "Settings");
+        mainPanel.add(gamePanel, "Game");
+        mainPanel.add(new SettingsPanel(), "Settingscreen");
+
+
+        this.add(mainPanel);
         this.setVisible(true);
     }
-
+    public void showScreen(String name) {
+        cardLayout.show(mainPanel, name);
+    }
     public static void main(String[] args) throws Exception {
+        System.out.println("Starting App...");
         new App();
+        System.out.println("App launched.");
     }
 }
