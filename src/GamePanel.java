@@ -1,5 +1,6 @@
 import javax.swing.JPanel;
 import java.awt.*;
+import javax.swing.SwingUtilities;
 
 public class GamePanel extends JPanel {
     private int sizeOfOneEle;
@@ -7,10 +8,12 @@ public class GamePanel extends JPanel {
     private int default_dy;
     private GameBoard gameBoard;
     private Panel panel;
+    private Bot bot;
 
     public GamePanel(String boardSize, Panel panel) {
         this.panel = panel;
         this.gameBoard = new GameBoard(boardSize);
+        this.bot = new Bot(); // Khởi tạo bot
         this.setBackground(Color.WHITE);
         this.setSize(970, 580);
         this.setLayout(null);
@@ -62,17 +65,50 @@ public class GamePanel extends JPanel {
     public void applyMove(Move move) {
         boolean scored = gameBoard.applyMove(move);
         if (scored) {
-            if(Panel.isFirstPlayerTurn) {
+            if (Panel.isFirstPlayerTurn) {
                 Panel.firstPlayerScore++;
             } else {
                 Panel.secondPlayerScore++;
             }
             panel.updatePlayerScoreLabel();
-            System.out.println(gameBoard.getFirstPlayerScore() + " : " + gameBoard.getSecondPlayerScore());
         } else {
             Panel.toggleTurn(panel);
         }
+
+        // Cập nhật trạng thái cạnh được chọn
+        updateLineForMove(move);
+
+        // Cập nhật nhãn lượt chơi
+        panel.updatePlayerTurnLabel();
+
         repaint();
+        revalidate();
+
+        // Nếu đến lượt người chơi thứ hai (bot), để bot tự động đi
+        if (!Panel.isFirstPlayerTurn) {
+            SwingUtilities.invokeLater(() -> {
+                Move botMove = bot.getBestMove(gameBoard);
+                if (botMove != null) {
+                    applyMove(botMove);
+                }
+            });
+        }
+    }
+
+    private void updateLineForMove(Move move) {
+        // Tìm đối tượng Line tương ứng với Move
+        for (Component comp : getComponents()) {
+            if (comp instanceof Line) {
+                Line line = (Line) comp;
+                if (line.getRow() == move.getRow() &&
+                        line.getCol() == move.getCol() &&
+                        line.isHorizontal() == move.isHorizontal()) {
+                    line.setSelected(true); // Cập nhật trạng thái được chọn
+                    line.repaint();
+                    break;
+                }
+            }
+        }
     }
 
     @Override
