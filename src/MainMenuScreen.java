@@ -31,6 +31,16 @@ public class MainMenuScreen extends JPanel {
         JButton settingButton = new JButton();
         settingButton.setBounds(1000 - 34 - 56, 20, 56, 56);
         createButton(settingButton, "res/images/setting_button.png",56,56);
+        settingButton.addActionListener(e -> {
+            JDialog settingsDialog = new JDialog(SwingUtilities.getWindowAncestor(this), "Settings", Dialog.ModalityType.MODELESS);
+            SettingsPanel panel = new SettingsPanel();
+            settingsDialog.setUndecorated(true); // Không viền
+            settingsDialog.setContentPane(panel);
+            settingsDialog.pack();  // Đảm bảo các component bên trong JDialog được đóng gói lại đúng
+            settingsDialog.setSize(panel.getPreferredSize().width, getHeight());  // Đặt kích thước của JDialog
+            settingsDialog.setLocation(getLocationOnScreen().x + getWidth() - panel.getPreferredSize().width, getLocationOnScreen().y);
+            settingsDialog.setVisible(true);
+        });
         this.add(settingButton);
     }
     private void createButton(JButton button, String imageUrl,int width , int height) {

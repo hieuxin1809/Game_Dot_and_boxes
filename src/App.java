@@ -24,6 +24,8 @@ public class App extends JFrame{
         mainPanel.add(mainMenu, "MainMenu");
         mainPanel.add(settings, "Settings");
         mainPanel.add(gamePanel, "Game");
+        mainPanel.add(new SettingsPanel(), "Settingscreen");
+
 
         this.add(mainPanel);
         this.setVisible(true);
