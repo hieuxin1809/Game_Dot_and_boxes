@@ -25,7 +25,7 @@ public class App extends JFrame{
         mainPanel.add(settings, "Settings");
         mainPanel.add(gamePanel, "Game");
         mainPanel.add(new SettingsPanel(), "Settingscreen");
-        mainPanel.add(new GameOverScreen(x,y), "GameOverScreen");
+        // mainPanel.add(new GameOverScreen(x,y), "GameOverScreen");
 
 
 
