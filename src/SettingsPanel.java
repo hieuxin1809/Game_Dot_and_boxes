@@ -55,16 +55,6 @@ public class SettingsPanel extends JPanel {
         content.add(createToggleOption("High Quality"));
         content.add(Box.createRigidArea(new Dimension(0, 20)));
     
-        JButton returnBtn = new JButton("Return to Gametable Site");
-        returnBtn.setAlignmentX(Component.LEFT_ALIGNMENT);
-        returnBtn.setFocusPainted(false);
-        returnBtn.setBackground(new Color(50, 50, 50));
-        returnBtn.setForeground(Color.WHITE);
-        returnBtn.setFont(new Font("Arial", Font.BOLD, 14));
-        returnBtn.setPreferredSize(new Dimension(320, getHeight())); // Đảm bảo chiều cao đủ để hiển thị
-        returnBtn.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
-        content.add(returnBtn);
-    
         add(content, BorderLayout.CENTER);
     
         setPreferredSize(new Dimension(320, 0));
