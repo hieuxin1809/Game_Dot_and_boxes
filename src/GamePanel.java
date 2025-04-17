@@ -9,6 +9,7 @@ public class GamePanel extends JPanel {
     private GameBoard gameBoard;
     private Panel panel;
     private AlphaBetaBot bot;
+    private Move latestMove; // Lưu nước đi mới nhất
 
     public GamePanel(String boardSize, Panel panel) {
         this.panel = panel;
@@ -62,7 +63,7 @@ public class GamePanel extends JPanel {
         this.repaint();
     }
 
-    public void applyMove(Move move) {
+    public void applyMove(Move move, boolean isFirstPlayer) {
         boolean scored = gameBoard.applyMove(move);
         if (scored) {
             // Cập nhật điểm số dựa trên GameBoard
@@ -74,8 +75,8 @@ public class GamePanel extends JPanel {
             Panel.toggleTurn(panel);
         }
 
-        // Cập nhật trạng thái cạnh được chọn
-        updateLineForMove(move);
+        // C  Cập nhật trạng thái cạnh được chọn và màu sắc
+        updateLinesForMove(move, isFirstPlayer);
 
         // Cập nhật nhãn lượt chơi
         panel.updatePlayerTurnLabel();
@@ -88,26 +89,37 @@ public class GamePanel extends JPanel {
             SwingUtilities.invokeLater(() -> {
                 Move botMove = bot.getBestMove(gameBoard);
                 if (botMove != null) {
-                    applyMove(botMove);
+                    applyMove(botMove, false); // Bot là người chơi 2
                 }
             });
         }
     }
 
-    private void updateLineForMove(Move move) {
-        // Tìm đối tượng Line tương ứng với Move
+    private void updateLinesForMove(Move move, boolean isFirstPlayer) {
+        // Đặt tất cả các Line không phải là nước đi mới nhất về trạng thái không phải mới nhất
+        for (Component comp : getComponents()) {
+            if (comp instanceof Line) {
+                Line line = (Line) comp;
+                line.setLatestMove(false);
+            }
+        }
+
+        // Tìm và cập nhật Line tương ứng với nước đi mới
         for (Component comp : getComponents()) {
             if (comp instanceof Line) {
                 Line line = (Line) comp;
                 if (line.getRow() == move.getRow() &&
                         line.getCol() == move.getCol() &&
                         line.isHorizontal() == move.isHorizontal()) {
-                    line.setSelected(true); // Cập nhật trạng thái được chọn
+                    line.setSelected(true, true, isFirstPlayer); // Sử dụng isFirstPlayer được truyền vào
                     line.repaint();
                     break;
                 }
             }
         }
+
+        // Lưu nước đi mới nhất
+        latestMove = move;
     }
 
     @Override
