@@ -6,7 +6,7 @@ public class App extends JFrame{
     private JPanel mainPanel;
     private final int screen_width = 1000;
     private final int screen_height = 800;
-    
+    public int x,y;
     public App() {
         this.setTitle("Dots and Boxes");
         this.setSize(screen_width, screen_height);
@@ -24,6 +24,10 @@ public class App extends JFrame{
         mainPanel.add(mainMenu, "MainMenu");
         mainPanel.add(settings, "Settings");
         mainPanel.add(gamePanel, "Game");
+        mainPanel.add(new SettingsPanel(), "Settingscreen");
+        // mainPanel.add(new GameOverScreen(x,y), "GameOverScreen");
+
+
 
         this.add(mainPanel);
         this.setVisible(true);
