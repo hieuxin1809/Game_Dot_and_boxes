@@ -1,3 +1,4 @@
+import javax.sound.sampled.Clip;
 import javax.swing.*;
 import java.awt.*;
 
@@ -16,6 +17,7 @@ public class App extends JFrame{
 
         cardLayout = new CardLayout();
         mainPanel = new JPanel(cardLayout);
+        SoundManager.playBackgroundMusic("res/sounds/time_for_adventure.wav");
 
         MainMenuScreen mainMenu = new MainMenuScreen(this);
         SettingsGame settings = new SettingsGame(this);

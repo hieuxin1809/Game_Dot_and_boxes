@@ -1,3 +1,6 @@
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
 import javax.swing.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -52,8 +55,8 @@ public class SettingsPanel extends JPanel {
     
         content.add(createToggleOption("Sound Effects"));
         content.add(Box.createRigidArea(new Dimension(0, 15)));
-        content.add(createToggleOption("High Quality"));
-        content.add(Box.createRigidArea(new Dimension(0, 20)));
+        // content.add(createToggleOption("High Quality"));
+        // content.add(Box.createRigidArea(new Dimension(0, 20)));
     
         add(content, BorderLayout.CENTER);
     
@@ -93,6 +96,7 @@ public class SettingsPanel extends JPanel {
                 // Dịch nút xuống khi nhấn chuột (thay đổi vị trí không cần thiết)
                 button.setIcon(new ImageIcon(buttonImageIcon.getImage().getScaledInstance(width + 20, height + 20, Image.SCALE_SMOOTH)));
                 button.repaint();  // Cập nhật giao diện
+                SoundManager.playSound("res/sounds/coin.wav");
             }
     
             @Override
@@ -104,30 +108,40 @@ public class SettingsPanel extends JPanel {
         });
     }
     
-
-    
-    
     private JPanel createToggleOption(String labelText) {
         JPanel panel = new JPanel(new BorderLayout());
         panel.setBackground(new Color(50, 50, 50));
         panel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 50));
         panel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-
+    
         JLabel label = new JLabel(labelText);
         label.setForeground(Color.WHITE);
         label.setFont(new Font("Arial", Font.BOLD, 14));
-
-        JToggleButton toggle = new JToggleButton("ON");
-        toggle.setSelected(true);
+    
+        JToggleButton toggle = new JToggleButton(SoundManager.soundEnabled ? "ON" : "OFF");
+        toggle.setSelected(SoundManager.soundEnabled);
         toggle.setFocusPainted(false);
         toggle.setBackground(new Color(0, 200, 150));
         toggle.setForeground(Color.WHITE);
         toggle.setFont(new Font("Arial", Font.BOLD, 12));
-        toggle.addActionListener(e -> toggle.setText(toggle.isSelected() ? "ON" : "OFF"));
-
+    
+        toggle.addActionListener(e -> {
+            if (toggle.isSelected()) {
+                SoundManager.soundEnabled = true;
+                toggle.setText("ON");
+                SoundManager.playBackgroundMusic("/res/sounds/time_for_adventure.wav");
+            } else {
+                SoundManager.soundEnabled = false;
+                toggle.setText("OFF");
+                SoundManager.stopBackgroundMusic();
+            }
+        });
+    
         panel.add(label, BorderLayout.WEST);
         panel.add(toggle, BorderLayout.EAST);
-
+    
         return panel;
     }
+    
+    
 }
