@@ -10,9 +10,13 @@ public class GamePanel extends JPanel {
     private Panel panel;
     private AlphaBetaBot bot;
     private Move latestMove; // Lưu nước đi mới nhất
+    private String boardSize; // Lưu kích thước bảng
+    private App app; // Tham chiếu đến App để chuyển màn hình
 
-    public GamePanel(String boardSize, Panel panel) {
+    public GamePanel(String boardSize, Panel panel, App app) {
+        this.boardSize = boardSize;
         this.panel = panel;
+        this.app = app;
         this.gameBoard = new GameBoard(boardSize);
         this.bot = new AlphaBetaBot(); // Khởi tạo bot
         this.setBackground(Color.WHITE);
@@ -75,11 +79,27 @@ public class GamePanel extends JPanel {
             Panel.toggleTurn(panel);
         }
 
-        // C  Cập nhật trạng thái cạnh được chọn và màu sắc
+        // Cập nhật trạng thái cạnh được chọn và màu sắc
         updateLinesForMove(move, isFirstPlayer);
 
         // Cập nhật nhãn lượt chơi
         panel.updatePlayerTurnLabel();
+
+        // Kiểm tra xem trò chơi đã kết thúc chưa
+        if (gameBoard.isGameOver()) {
+            // Vô hiệu hóa bảng chơi
+            setEnabled(false);
+            for (Component comp : getComponents()) {
+                comp.setEnabled(false);
+            }
+
+            // Cập nhật GameOverScreen với điểm số mới
+            app.mainPanel.remove(app.mainPanel.getComponentCount() - 1); // Xóa GameOverScreen cũ
+            GameOverScreen gameOverScreen = new GameOverScreen(Panel.firstPlayerScore, Panel.secondPlayerScore, boardSize, app);
+            app.mainPanel.add(gameOverScreen, "GameOverScreen");
+            app.showScreen("GameOverScreen");
+            return;
+        }
 
         repaint();
         revalidate();

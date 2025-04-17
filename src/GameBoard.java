@@ -268,4 +268,14 @@ public class GameBoard {
         }
         return scoredSquares;
     }
+    public boolean isGameOver() {
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                if (!isSquareActivated[i][j]) {
+                    return false; // Nếu còn ô vuông chưa được kích hoạt, trò chơi chưa kết thúc
+                }
+            }
+        }
+        return true; // Tất cả ô vuông đã được kích hoạt, trò chơi kết thúc
+    }
 }

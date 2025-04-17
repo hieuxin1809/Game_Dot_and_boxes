@@ -1,12 +1,13 @@
 import javax.swing.*;
 import java.awt.*;
 
-public class App extends JFrame{
+public class App extends JFrame {
     private CardLayout cardLayout;
-    private JPanel mainPanel;
-    private final int screen_width = 1000;
-    private final int screen_height = 800;
-    public int x,y;
+    public JPanel mainPanel;
+    public final int screen_width = 1000;
+    public final int screen_height = 800;
+    public int x, y;
+
     public App() {
         this.setTitle("Dots and Boxes");
         this.setSize(screen_width, screen_height);
@@ -19,22 +20,24 @@ public class App extends JFrame{
 
         MainMenuScreen mainMenu = new MainMenuScreen(this);
         SettingsGame settings = new SettingsGame(this);
-        Panel gamePanel = new Panel(screen_width, screen_height,this);
+        Panel gamePanel = new Panel(screen_width, screen_height, this);
+        // Khởi tạo GameOverScreen với điểm số mặc định (sẽ được cập nhật sau)
+        GameOverScreen gameOverScreen = new GameOverScreen(0, 0, "Medium", this);
 
         mainPanel.add(mainMenu, "MainMenu");
         mainPanel.add(settings, "Settings");
         mainPanel.add(gamePanel, "Game");
         mainPanel.add(new SettingsPanel(), "Settingscreen");
-        // mainPanel.add(new GameOverScreen(x,y), "GameOverScreen");
-
-
+        mainPanel.add(gameOverScreen, "GameOverScreen");
 
         this.add(mainPanel);
         this.setVisible(true);
     }
+
     public void showScreen(String name) {
         cardLayout.show(mainPanel, name);
     }
+
     public static void main(String[] args) throws Exception {
         System.out.println("Starting App...");
         new App();
