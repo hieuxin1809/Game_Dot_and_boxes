@@ -125,7 +125,6 @@ public class GreedyBot implements BotStrategy {
                 }
             }
         }
-
         return dangerCount;
     }
 }
