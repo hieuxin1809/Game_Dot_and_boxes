@@ -8,23 +8,35 @@ public class GamePanel extends JPanel {
     private int default_dy;
     private GameBoard gameBoard;
     private Panel panel;
-    private AlphaBetaBot bot;
+    private BotStrategy bot;
     private Move latestMove; // Lưu nước đi mới nhất
     private String boardSize; // Lưu kích thước bảng
     private App app; // Tham chiếu đến App để chuyển màn hình
 
-    public GamePanel(String boardSize, Panel panel, App app) {
-        this.boardSize = boardSize;
+    public GamePanel(String boardSize, Panel panel, boolean onePlayerMode, String difficulty, App app) {
         this.panel = panel;
         this.app = app;
         this.gameBoard = new GameBoard(boardSize);
-        this.bot = new AlphaBetaBot(); // Khởi tạo bot
+
+        // Select correct bot based on difficulty
+        if (difficulty.equals("Hard")) {
+            this.bot = new AlphaBetaBot(); // Use AlphaBetaBot for hard difficulty
+        } else {
+            this.bot = new GreedyBot(); // Use GreedyBot for medium difficulty
+        }
+
         this.setBackground(Color.WHITE);
         this.setSize(970, 580);
         this.setLayout(null);
 
+        // Store whether it's one player mode (against bot)
+        Panel.isAgainstBot = onePlayerMode;
+
         loadDimensions(boardSize);
         generateGameBoard();
+    }
+    public GamePanel(String boardSize, Panel panel, App app) {
+        this(boardSize, panel, true, "Easy", app);
     }
 
     private void loadDimensions(String boardSize) {
@@ -105,7 +117,7 @@ public class GamePanel extends JPanel {
         revalidate();
 
         // Nếu đến lượt người chơi thứ hai (bot), để bot tự động đi
-        if (!Panel.isFirstPlayerTurn) {
+        if (Panel.isAgainstBot && !Panel.isFirstPlayerTurn) {
             SwingUtilities.invokeLater(() -> {
                 Move botMove = bot.getBestMove(gameBoard);
                 if (botMove != null) {

@@ -1,3 +1,6 @@
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
@@ -26,7 +29,6 @@ public class GameOverScreen extends JPanel {
         gbc.insets = new Insets(10, 10, 10, 10);
         gbc.anchor = GridBagConstraints.CENTER;
 
-        // Kết quả
         if (scorePlayer1 > scorePlayer2) {
             ketqua = "Người chơi 1 thắng!";
         } else if (scorePlayer1 < scorePlayer2) {
@@ -35,6 +37,7 @@ public class GameOverScreen extends JPanel {
             ketqua = "Hoà!";
         }
 
+        // Game Over Label
         JLabel gameOverLabel = new JLabel("KẾT THÚC");
         gameOverLabel.setFont(new Font("Arial", Font.BOLD, 48));
         gameOverLabel.setForeground(Color.WHITE);
@@ -44,6 +47,7 @@ public class GameOverScreen extends JPanel {
         gbc.insets = new Insets(50, 0, 30, 0);
         contentPanel.add(gameOverLabel, gbc);
 
+        // Result Label
         JLabel resultLabel = new JLabel(ketqua);
         resultLabel.setFont(new Font("Arial", Font.BOLD, 28));
         resultLabel.setForeground(Color.WHITE);
@@ -181,22 +185,44 @@ public class GameOverScreen extends JPanel {
             @Override
             public void mouseEntered(MouseEvent e) {
                 button.setLocation(button.getX(), button.getY() - 2);
+                button.repaint();
             }
 
             @Override
             public void mouseExited(MouseEvent e) {
                 button.setLocation(button.getX(), button.getY() + 2);
+                button.repaint();
             }
 
             @Override
             public void mousePressed(MouseEvent e) {
                 button.setLocation(button.getX(), button.getY() + 5);
+                button.repaint();
+                playSound("res/sounds/coin.wav");
             }
 
             @Override
             public void mouseReleased(MouseEvent e) {
                 button.setLocation(button.getX(), button.getY() - 5);
+                button.repaint();
             }
+        });
+    }
+    private void playSound(String soundPath) {
+        try {
+            AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(getClass().getResource(soundPath));
+            Clip clip = AudioSystem.getClip();
+            clip.open(audioInputStream);
+            clip.start();
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            GameOverScreen frame = new GameOverScreen(5, 1);
+            frame.setVisible(true);
         });
     }
 }

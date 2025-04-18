@@ -12,20 +12,25 @@ public class Panel extends JPanel {
     private JLabel firstPlayerScoreLabel;
     private JLabel secondPlayerScoreLabel;
     private App frame;
+    public static boolean isAgainstBot = true;
 
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
     }
 
-    public Panel(int width, int height,App frame) {
+    public Panel(int width, int height, App frame, String boardSize, boolean onePlayerMode, String difficulty) {
         this.setBackground(Color.WHITE);
         this.setLayout(null);
-        addComponent(width, height,frame);
+        addComponent(width, height, frame);
 
-        GamePanel gamePanel = new GamePanel("Extra Large", this, frame);
+        // Create game panel with specified board size
+        GamePanel gamePanel = new GamePanel(boardSize, this, onePlayerMode, difficulty);
         gamePanel.setBounds(10, 100, 970, 580);
         this.add(gamePanel);
+    }
+    public Panel(int width, int height, App frame) {
+        this(width, height, frame, "Small", true, "Easy");
     }
 
     private void addComponent(int width, int height,App frame) {
