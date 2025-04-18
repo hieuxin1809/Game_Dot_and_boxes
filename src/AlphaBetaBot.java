@@ -1,7 +1,7 @@
 import java.util.List;
 
 public class AlphaBetaBot {
-    private static final int MAX_DEPTH = 6; // Độ sâu tìm kiếm tối đa
+    private static final int MAX_DEPTH = 5; // Độ sâu tìm kiếm tối đa
 
     public Move getBestMove(GameBoard board) {
         List<Move> possibleMoves = board.getPossibleMoves();
