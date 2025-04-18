@@ -25,7 +25,7 @@ public class Panel extends JPanel {
         addComponent(width, height, frame);
 
         // Create game panel with specified board size
-        GamePanel gamePanel = new GamePanel(boardSize, this, onePlayerMode, difficulty);
+        GamePanel gamePanel = new GamePanel(boardSize, this, onePlayerMode, difficulty, frame);
         gamePanel.setBounds(10, 100, 970, 580);
         this.add(gamePanel);
     }

@@ -218,11 +218,4 @@ public class GameOverScreen extends JPanel {
             ex.printStackTrace();
         }
     }
-
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> {
-            GameOverScreen frame = new GameOverScreen(5, 1);
-            frame.setVisible(true);
-        });
-    }
 }
