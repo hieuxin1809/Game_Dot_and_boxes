@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.List;
 
 public class AlphaBetaBot implements BotStrategy {
@@ -78,6 +79,4 @@ public class AlphaBetaBot implements BotStrategy {
         // Hàm đánh giá đơn giản: hiệu số điểm
         return board.getSecondPlayerScore() - board.getFirstPlayerScore();
     }
-
-
 }

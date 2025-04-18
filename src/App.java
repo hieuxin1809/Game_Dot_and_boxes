@@ -2,7 +2,7 @@ import javax.sound.sampled.Clip;
 import javax.swing.*;
 import java.awt.*;
 
-public class App extends JFrame{
+public class App extends JFrame {
     private CardLayout cardLayout;
     private JPanel mainPanel;
     private final int screen_width = 1000;
@@ -23,15 +23,15 @@ public class App extends JFrame{
 
         MainMenuScreen mainMenu = new MainMenuScreen(this);
         SettingsGame settings = new SettingsGame(this);
-        Panel gamePanel = new Panel(screen_width, screen_height,this);
+        Panel gamePanel = new Panel(screen_width, screen_height, this);
+        // Khởi tạo GameOverScreen với điểm số mặc định (sẽ được cập nhật sau)
+        GameOverScreen gameOverScreen = new GameOverScreen(0, 0, "Medium", this);
 
         mainPanel.add(mainMenu, "MainMenu");
         mainPanel.add(settings, "Settings");
         mainPanel.add(gamePanel, "Game");
         mainPanel.add(new SettingsPanel(), "Settingscreen");
-        // mainPanel.add(new GameOverScreen(x,y), "GameOverScreen");
-
-
+        mainPanel.add(gameOverScreen, "GameOverScreen");
 
         this.add(mainPanel);
         this.setVisible(true);

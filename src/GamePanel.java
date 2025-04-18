@@ -9,9 +9,13 @@ public class GamePanel extends JPanel {
     private GameBoard gameBoard;
     private Panel panel;
     private BotStrategy bot;
+    private Move latestMove; // Lưu nước đi mới nhất
+    private String boardSize; // Lưu kích thước bảng
+    private App app; // Tham chiếu đến App để chuyển màn hình
 
-    public GamePanel(String boardSize, Panel panel, boolean onePlayerMode, String difficulty) {
+    public GamePanel(String boardSize, Panel panel, boolean onePlayerMode, String difficulty, App app) {
         this.panel = panel;
+        this.app = app;
         this.gameBoard = new GameBoard(boardSize);
 
         // Select correct bot based on difficulty
@@ -31,8 +35,8 @@ public class GamePanel extends JPanel {
         loadDimensions(boardSize);
         generateGameBoard();
     }
-    public GamePanel(String boardSize, Panel panel) {
-        this(boardSize, panel, true, "Easy");
+    public GamePanel(String boardSize, Panel panel, App app) {
+        this(boardSize, panel, true, "Easy", app);
     }
 
     private void loadDimensions(String boardSize) {
@@ -75,24 +79,39 @@ public class GamePanel extends JPanel {
         this.repaint();
     }
 
-    public void applyMove(Move move) {
+    public void applyMove(Move move, boolean isFirstPlayer) {
         boolean scored = gameBoard.applyMove(move);
         if (scored) {
-            if (Panel.isFirstPlayerTurn) {
-                Panel.firstPlayerScore++;
-            } else {
-                Panel.secondPlayerScore++;
-            }
+            // Cập nhật điểm số dựa trên GameBoard
+            Panel.firstPlayerScore = gameBoard.getFirstPlayerScore();
+            Panel.secondPlayerScore = gameBoard.getSecondPlayerScore();
             panel.updatePlayerScoreLabel();
+            System.out.println("Điểm số (Panel): Người chơi 1 = " + Panel.firstPlayerScore + ", Bot = " + Panel.secondPlayerScore);
         } else {
             Panel.toggleTurn(panel);
         }
 
-        // Cập nhật trạng thái cạnh được chọn
-        updateLineForMove(move);
+        // Cập nhật trạng thái cạnh được chọn và màu sắc
+        updateLinesForMove(move, isFirstPlayer);
 
         // Cập nhật nhãn lượt chơi
         panel.updatePlayerTurnLabel();
+
+        // Kiểm tra xem trò chơi đã kết thúc chưa
+        if (gameBoard.isGameOver()) {
+            // Vô hiệu hóa bảng chơi
+            setEnabled(false);
+            for (Component comp : getComponents()) {
+                comp.setEnabled(false);
+            }
+
+            // Cập nhật GameOverScreen với điểm số mới
+            app.mainPanel.remove(app.mainPanel.getComponentCount() - 1); // Xóa GameOverScreen cũ
+            GameOverScreen gameOverScreen = new GameOverScreen(Panel.firstPlayerScore, Panel.secondPlayerScore, boardSize, app);
+            app.mainPanel.add(gameOverScreen, "GameOverScreen");
+            app.showScreen("GameOverScreen");
+            return;
+        }
 
         repaint();
         revalidate();
@@ -102,26 +121,37 @@ public class GamePanel extends JPanel {
             SwingUtilities.invokeLater(() -> {
                 Move botMove = bot.getBestMove(gameBoard);
                 if (botMove != null) {
-                    applyMove(botMove);
+                    applyMove(botMove, false); // Bot là người chơi 2
                 }
             });
         }
     }
 
-    private void updateLineForMove(Move move) {
-        // Tìm đối tượng Line tương ứng với Move
+    private void updateLinesForMove(Move move, boolean isFirstPlayer) {
+        // Đặt tất cả các Line không phải là nước đi mới nhất về trạng thái không phải mới nhất
+        for (Component comp : getComponents()) {
+            if (comp instanceof Line) {
+                Line line = (Line) comp;
+                line.setLatestMove(false);
+            }
+        }
+
+        // Tìm và cập nhật Line tương ứng với nước đi mới
         for (Component comp : getComponents()) {
             if (comp instanceof Line) {
                 Line line = (Line) comp;
                 if (line.getRow() == move.getRow() &&
                         line.getCol() == move.getCol() &&
                         line.isHorizontal() == move.isHorizontal()) {
-                    line.setSelected(true); // Cập nhật trạng thái được chọn
+                    line.setSelected(true, true, isFirstPlayer); // Sử dụng isFirstPlayer được truyền vào
                     line.repaint();
                     break;
                 }
             }
         }
+
+        // Lưu nước đi mới nhất
+        latestMove = move;
     }
 
     @Override

@@ -5,18 +5,25 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.Objects;
 
-public class GameOverScreen extends JFrame {
+public class GameOverScreen extends JPanel {
     private String ketqua = "";
+    private String boardSize;
+    private App app;
 
-    public GameOverScreen(int scorePlayer1, int scorePlayer2) {
-        setTitle("Game Over");
-        setUndecorated(true);
-        setSize(1000, 800);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLocationRelativeTo(null);
-        setLayout(new GridBagLayout());
-        setBackground(new Color(0, 0, 0, 150));
+    public GameOverScreen(int scorePlayer1, int scorePlayer2, String boardSize, App app) {
+        this.boardSize = boardSize;
+        this.app = app;
+
+        setLayout(null); // Tự do định vị
+        setBackground(Color.BLACK);
+
+        // Panel nội dung chính với GridBagLayout
+        JPanel contentPanel = new JPanel(new GridBagLayout());
+        contentPanel.setOpaque(false);
+        contentPanel.setBounds(0, 0, app.screen_width, app.screen_height);
+        this.add(contentPanel);
 
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(10, 10, 10, 10);
@@ -38,7 +45,7 @@ public class GameOverScreen extends JFrame {
         gbc.gridy = 0;
         gbc.gridwidth = 2;
         gbc.insets = new Insets(50, 0, 30, 0);
-        this.add(gameOverLabel, gbc);
+        contentPanel.add(gameOverLabel, gbc);
 
         // Result Label
         JLabel resultLabel = new JLabel(ketqua);
@@ -46,84 +53,128 @@ public class GameOverScreen extends JFrame {
         resultLabel.setForeground(Color.WHITE);
         gbc.gridy = 1;
         gbc.insets = new Insets(0, 0, 50, 0);
-        this.add(resultLabel, gbc);
-        // Button Panel
-        JPanel player = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 0));
-        player.setOpaque(false);
-        
-        ImageIcon playerIcon = new ImageIcon(getClass().getResource("res/images/person_icon.png"));
-        Image resizedPlayerImage = playerIcon.getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH);
-        JLabel playerIconLabel = new JLabel(new ImageIcon(resizedPlayerImage));
-        player.add(playerIconLabel);
+        contentPanel.add(resultLabel, gbc);
 
-        JLabel player1Score = new JLabel(String.valueOf(scorePlayer1));
-        player1Score.setFont(new Font("Arial", Font.BOLD, 28));
-        player1Score.setForeground(Color.WHITE);
-        player.add(player1Score);
+        if (scorePlayer1 > scorePlayer2) {
+            addPlayerPanel(contentPanel, gbc, 2, true, scorePlayer1, true);
+            addPlayerPanel(contentPanel, gbc, 3, false, scorePlayer2, false);
+        } else if (scorePlayer1 < scorePlayer2) {
+            addPlayerPanel(contentPanel, gbc, 2, false, scorePlayer2, true);
+            addPlayerPanel(contentPanel, gbc, 3, true, scorePlayer1, false);
+        } else {
+            addTiePlayerPanel(contentPanel, gbc, 2, scorePlayer1, scorePlayer2);
+        }
 
-        // Player 2 Row
-        ImageIcon smallComputerIcon = new ImageIcon(getClass().getResource("res/images/computer_icon.png"));
-        Image resizedSmallComputerImage = smallComputerIcon.getImage().getScaledInstance(60, 60, Image.SCALE_SMOOTH);
-        JLabel smallComputerIconLabel = new JLabel(new ImageIcon(resizedSmallComputerImage));
-        player.add(smallComputerIconLabel);
-
-        JLabel player2Score = new JLabel(String.valueOf(scorePlayer2));
-        player2Score.setFont(new Font("Arial", Font.BOLD, 28));
-        player2Score.setForeground(Color.WHITE);
-        player.add(player2Score);
-
-        gbc.gridy = 3;
-        this.add(player, gbc);
-
-        // Button Panel
+        // Nút "Chơi lại"
         JPanel buttonPane = new JPanel(new FlowLayout(FlowLayout.CENTER, 50, 0));
         buttonPane.setOpaque(false);
-        
+
         JButton playAgainIcon = new JButton();
-        createButton(playAgainIcon, "res/images/play_again_button.png", 220, 80);
+        createButton(playAgainIcon, "res/images/play_again_button.png", 320, 70);
         buttonPane.add(playAgainIcon);
 
         gbc.gridy = 4;
+        gbc.gridwidth = 2;
         gbc.insets = new Insets(20, 0, 0, 0);
-        this.add(buttonPane, gbc);
+        contentPanel.add(buttonPane, gbc);
 
+        // Nút "Menu chính"
         JPanel buttonPanel1 = new JPanel(new FlowLayout(FlowLayout.CENTER, 50, 0));
         buttonPanel1.setOpaque(false);
 
         JButton mainMenuIcon = new JButton();
-        createButton(mainMenuIcon, "res/images/main_menu_button.png", 220, 80);
+        createButton(mainMenuIcon, "res/images/main_menu_button.png", 320, 70);
         buttonPanel1.add(mainMenuIcon);
 
         gbc.gridy = 5;
-        gbc.insets = new Insets(20, 0, 0, 0);
-        this.add(buttonPanel1, gbc);
+        contentPanel.add(buttonPanel1, gbc);
 
-        // Setting Button (top right corner)
+        // Nút cài đặt (góc trên bên phải)
         JButton settingButton = new JButton();
         createButton(settingButton, "res/images/setting_button.png", 56, 56);
-        gbc.gridx = 1;
-        gbc.gridy = 0;
-        gbc.anchor = GridBagConstraints.NORTHEAST;
-        gbc.insets = new Insets(-120, 0, 0, -320);
-        gbc.gridwidth = 1;
-        this.add(settingButton, gbc);
+        settingButton.setBounds(app.screen_width - 76, 20, 56, 56); // 20 là khoảng cách mép phải
+        this.add(settingButton);
 
+        // Sự kiện "Chơi lại"
+        playAgainIcon.addActionListener(e -> {
+            Panel newGamePanel = new Panel(app.screen_width, app.screen_height, app);
+            app.mainPanel.add(newGamePanel, "Game");
+            app.showScreen("Game");
+        });
+
+        // Sự kiện "Menu chính"
+        mainMenuIcon.addActionListener(e -> app.showScreen("MainMenu"));
+
+        // Sự kiện "Cài đặt"
         settingButton.addActionListener(e -> {
             JDialog settingsDialog = new JDialog(SwingUtilities.getWindowAncestor(this), "Settings", Dialog.ModalityType.MODELESS);
-            SettingsPanel panel = new SettingsPanel();
-            settingsDialog.setUndecorated(true); // Không viền
-            settingsDialog.setContentPane(panel);
-            settingsDialog.pack();  // Đảm bảo các component bên trong JDialog được đóng gói lại đúng
-            settingsDialog.setSize(panel.getPreferredSize().width, getHeight());  // Đặt kích thước của JDialog
-            settingsDialog.setLocation(getLocationOnScreen().x + getWidth() - panel.getPreferredSize().width, getLocationOnScreen().y);
+            SettingsPanel settingsPanel = new SettingsPanel();
+            settingsDialog.setUndecorated(true);
+            settingsDialog.setContentPane(settingsPanel);
+            settingsDialog.pack();
+            settingsDialog.setSize(settingsPanel.getPreferredSize().width, app.screen_height);
+            settingsDialog.setLocation(getLocationOnScreen().x + app.screen_width - settingsPanel.getPreferredSize().width, getLocationOnScreen().y);
             settingsDialog.setVisible(true);
         });
-        
-        
+    }
+
+    private void addPlayerPanel(JPanel container, GridBagConstraints gbc, int row, boolean isPlayer1, int score, boolean isWinner) {
+        JPanel player = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 0));
+        player.setOpaque(false);
+        int iconSize = isWinner ? 80 : 60;
+        int fontSize = isWinner ? 36 : 28;
+        String iconPath = isPlayer1 ? "res/images/person_icon.png" : "res/images/computer_icon.png";
+
+        ImageIcon playerIcon = new ImageIcon(Objects.requireNonNull(getClass().getResource(iconPath)));
+        Image resizedPlayerImage = playerIcon.getImage().getScaledInstance(iconSize, iconSize, Image.SCALE_SMOOTH);
+        JLabel playerIconLabel = new JLabel(new ImageIcon(resizedPlayerImage));
+        player.add(playerIconLabel);
+
+        JLabel playerScore = new JLabel(String.valueOf(score));
+        playerScore.setFont(new Font("Arial", Font.BOLD, fontSize));
+        playerScore.setForeground(Color.WHITE);
+        player.add(playerScore);
+
+        gbc.gridy = row;
+        gbc.gridwidth = 2;
+        gbc.insets = new Insets(20, 0, 20, 0);
+        container.add(player, gbc);
+    }
+
+    private void addTiePlayerPanel(JPanel container, GridBagConstraints gbc, int row, int scorePlayer1, int scorePlayer2) {
+        JPanel player = new JPanel(new FlowLayout(FlowLayout.CENTER, 40, 0));
+        player.setOpaque(false);
+        int iconSize = 60;
+        int fontSize = 28;
+
+        ImageIcon player1Icon = new ImageIcon(Objects.requireNonNull(getClass().getResource("res/images/person_icon.png")));
+        Image resizedPlayer1Image = player1Icon.getImage().getScaledInstance(iconSize, iconSize, Image.SCALE_SMOOTH);
+        JLabel player1IconLabel = new JLabel(new ImageIcon(resizedPlayer1Image));
+        player.add(player1IconLabel);
+
+        JLabel player1Score = new JLabel(String.valueOf(scorePlayer1));
+        player1Score.setFont(new Font("Arial", Font.BOLD, fontSize));
+        player1Score.setForeground(Color.WHITE);
+        player.add(player1Score);
+
+        ImageIcon player2Icon = new ImageIcon(Objects.requireNonNull(getClass().getResource("res/images/computer_icon.png")));
+        Image resizedPlayer2Image = player2Icon.getImage().getScaledInstance(iconSize, iconSize, Image.SCALE_SMOOTH);
+        JLabel player2IconLabel = new JLabel(new ImageIcon(resizedPlayer2Image));
+        player.add(player2IconLabel);
+
+        JLabel player2Score = new JLabel(String.valueOf(scorePlayer2));
+        player2Score.setFont(new Font("Arial", Font.BOLD, fontSize));
+        player2Score.setForeground(Color.WHITE);
+        player.add(player2Score);
+
+        gbc.gridy = row;
+        gbc.gridwidth = 2;
+        gbc.insets = new Insets(20, 0, 20, 0);
+        container.add(player, gbc);
     }
 
     private void createButton(JButton button, String imageUrl, int width, int height) {
-        ImageIcon buttonImageIcon = new ImageIcon(getClass().getResource(imageUrl));
+        ImageIcon buttonImageIcon = new ImageIcon(Objects.requireNonNull(getClass().getResource(imageUrl)));
         Image buttonBackImage = buttonImageIcon.getImage().getScaledInstance(width, height, Image.SCALE_SMOOTH);
         button.setIcon(new ImageIcon(buttonBackImage));
         button.setBackground(Color.WHITE);

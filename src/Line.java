@@ -11,6 +11,8 @@ public class Line extends JPanel {
     private int row;
     private int col;
     private GamePanel gamePanel;
+    private boolean isFirstPlayer; // Lưu người chơi thực hiện nước đi
+    private boolean isLatestMove; // Xác định xem đây có phải là nước đi mới nhất
 
     public Line(int positionX, int positionY, int width, int height, GamePanel gamePanel, int row, int col, boolean isHorizontalLine) {
         this.gamePanel = gamePanel;
@@ -39,8 +41,10 @@ public class Line extends JPanel {
                 if (!isSelected) {
                     isClicked = true;
                     isSelected = true;
+                    isFirstPlayer = gamePanel.getGameBoard().isFirstPlayerTurn(); // Lưu người chơi hiện tại
+                    isLatestMove = true; // Đánh dấu là nước đi mới nhất
                     Move move = new Move(col, row, isHorizontalLine);
-                    gamePanel.applyMove(move);
+                    gamePanel.applyMove(move, isFirstPlayer); // Truyền thông tin người chơi
                     repaint();
                 }
             }
@@ -50,9 +54,11 @@ public class Line extends JPanel {
         updateSelectionStatus();
     }
 
-    public void setSelected(boolean selected) {
+    public void setSelected(boolean selected, boolean isLatest, boolean isFirstPlayer) {
         this.isSelected = selected;
         this.isClicked = selected;
+        this.isLatestMove = isLatest;
+        this.isFirstPlayer = isFirstPlayer;
         updateSelectionStatus();
         repaint();
     }
@@ -78,7 +84,13 @@ public class Line extends JPanel {
         super.paintComponent(g);
 
         if (isClicked || isSelected) {
-            g.setColor(Color.LIGHT_GRAY);
+            if (isLatestMove) {
+                // Màu đỏ cho người chơi 1, màu xanh cho người chơi 2
+                g.setColor(isFirstPlayer ? new Color(255, 0, 0) : new Color(0, 0, 255));
+            } else {
+                // Các nước đi cũ hiển thị màu xám
+                g.setColor(Color.LIGHT_GRAY);
+            }
         } else if (isHovered) {
             g.setColor(Color.GRAY);
         } else {
@@ -98,5 +110,10 @@ public class Line extends JPanel {
 
     public int getCol() {
         return col;
+    }
+
+    public void setLatestMove(boolean latest) {
+        this.isLatestMove = latest;
+        repaint();
     }
 }
