@@ -7,7 +7,7 @@ public class SettingsGame extends JPanel {
     private final String[] playersOptions = {"1 Player", "2 Players"};
     private final String[] difficultyOptions = {"Easy", "Medium", "Hard"};
     private final String[] boardSizeOptions = { "3 x 2", "5 x 4", "8 x 6", "11 x 9"};
-    private int playersIndex = 0, difficultyIndex = 0, boardSizeIndex = 1;
+    private int playersIndex = 0, difficultyIndex = 0, boardSizeIndex = 0;
     private JLabel playersLabel, difficultyLabel, boardSizeLabel , player1Label, player2Label;
     private final ImageIcon playerIcon = new ImageIcon(getClass().getResource("res/images/person_icon.png"));
     private final ImageIcon computerIcon = new ImageIcon(getClass().getResource("res/images/computer_icon.png"));

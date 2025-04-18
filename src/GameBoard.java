@@ -24,6 +24,7 @@ public class GameBoard {
             case "Small":
                 m = 3;
                 n = 2;
+                break;
             case "Medium":
                 m = 5;
                 n = 4;
