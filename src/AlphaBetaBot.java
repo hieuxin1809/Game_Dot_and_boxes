@@ -1,9 +1,8 @@
-import java.util.ArrayList;
 import java.util.List;
 
-public class Bot {
+public class AlphaBetaBot implements BotStrategy {
     private static final int MAX_DEPTH = 6; // Độ sâu tìm kiếm tối đa
-
+    @Override
     public Move getBestMove(GameBoard board) {
         List<Move> possibleMoves = board.getPossibleMoves();
         if (possibleMoves.isEmpty()) {
@@ -79,4 +78,6 @@ public class Bot {
         // Hàm đánh giá đơn giản: hiệu số điểm
         return board.getSecondPlayerScore() - board.getFirstPlayerScore();
     }
+
+
 }

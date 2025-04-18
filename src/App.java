@@ -7,6 +7,8 @@ public class App extends JFrame{
     private JPanel mainPanel;
     private final int screen_width = 1000;
     private final int screen_height = 800;
+    private SettingsGame settingsPanel;
+    private Panel gamePanel;
     public int x,y;
     public App() {
         this.setTitle("Dots and Boxes");
@@ -33,6 +35,15 @@ public class App extends JFrame{
 
         this.add(mainPanel);
         this.setVisible(true);
+    }
+    public void startGameWithSettings(String boardSize, boolean onePlayerMode, String difficulty) {
+        // Create new game panel with the settings
+        if (gamePanel != null) {
+            remove(gamePanel);
+        }
+        gamePanel = new Panel(getWidth(), getHeight(), this, boardSize, onePlayerMode, difficulty);
+        mainPanel.add(gamePanel,"Game");
+        showScreen("Game");
     }
     public void showScreen(String name) {
         cardLayout.show(mainPanel, name);

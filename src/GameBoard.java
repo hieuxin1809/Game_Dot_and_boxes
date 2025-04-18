@@ -21,6 +21,10 @@ public class GameBoard {
 
     private void initializeBoard(String boardSize) {
         switch (boardSize) {
+            case "Small":
+                m = 3;
+                n = 2;
+                break;
             case "Medium":
                 m = 5;
                 n = 4;
@@ -33,14 +37,7 @@ public class GameBoard {
                 m = 11;
                 n = 9;
                 break;
-            default:
-                m = 3;
-                n = 2;
-                if (!boardSize.equals("Small")) {
-                    System.err.println("Kích thước bảng không hợp lệ, mặc định là Small");
-                }
         }
-
         isSelectedHorizontalLine = new boolean[n + 1][m];
         isSelectedVerticalLine = new boolean[n][m + 1];
         isSquareActivated = new boolean[n][m];
@@ -179,7 +176,7 @@ public class GameBoard {
     }
 
     public GameBoard copy() {
-        GameBoard copy = new GameBoard("Small"); // Khởi tạo với kích thước mặc định tạm thời
+        GameBoard copy = new GameBoard(""); // Khởi tạo với kích thước mặc định tạm thời
         copy.m = this.m;
         copy.n = this.n;
         copy.firstPlayerScore = this.firstPlayerScore;
