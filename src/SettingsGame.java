@@ -6,8 +6,8 @@ import java.awt.event.MouseEvent;
 public class SettingsGame extends JPanel {
     private final String[] playersOptions = {"1 Player", "2 Players"};
     private final String[] difficultyOptions = {"Easy", "Medium", "Hard"};
-    private final String[] boardSizeOptions = {"5 x 4", "8 x 6", "10 x 10"};
-    private int playersIndex = 1, difficultyIndex = 0, boardSizeIndex = 1;
+    private final String[] boardSizeOptions = { "3 x 2", "5 x 4", "8 x 6", "11 x 9"};
+    private int playersIndex = 0, difficultyIndex = 0, boardSizeIndex = 1;
     private JLabel playersLabel, difficultyLabel, boardSizeLabel , player1Label, player2Label;
     private final ImageIcon playerIcon = new ImageIcon(getClass().getResource("res/images/person_icon.png"));
     private final ImageIcon computerIcon = new ImageIcon(getClass().getResource("res/images/computer_icon.png"));
@@ -21,7 +21,14 @@ public class SettingsGame extends JPanel {
         this.add(text1);
 
         JButton startButton = new JButton();
-        startButton.addActionListener(e -> frame.showScreen("Game"));
+        startButton.addActionListener(e -> {
+            // Lấy các thiết lập từ màn hình cài đặt
+            String boardSize = getBoardSize();
+            boolean onePlayerMode = isOnePlayerMode();
+            String difficulty = getDifficulty();
+            // Khởi tạo trò chơi với các thiết lập đã chọn
+            frame.startGameWithSettings(boardSize, onePlayerMode, difficulty);
+        });
         createButton(startButton,"res/images/start_button.png",widthButton,heightButton);
         startButton.setBounds(350, 600, widthButton, heightButton);
         this.add(startButton);
@@ -133,6 +140,22 @@ public class SettingsGame extends JPanel {
             label.setText(options[boardSizeIndex]);
         }
     }
+    public String getBoardSize() {
+        switch (boardSizeIndex) {
+            case 0: return "Small";     // 5 x 4
+            case 1: return "Medium";    // 8 x 6
+            case 2: return "Large";     // 10 x 10
+            case 3: return "Extra Large";
+            default: return "Small";
+        }
+    }
+    public boolean isOnePlayerMode() {
+        return playersIndex == 0; // Return true if "1 Player" is selected
+    }
+    public String getDifficulty() {
+        return difficultyOptions[difficultyIndex];
+    }
+
 }
 
 
