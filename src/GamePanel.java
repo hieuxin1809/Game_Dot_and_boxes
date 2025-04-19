@@ -4,6 +4,7 @@ import javax.swing.SwingUtilities;
 
 public class GamePanel extends JPanel {
     private int sizeOfOneEle;
+    private int objectSize;
     private int default_dx;
     private int default_dy;
     private GameBoard gameBoard;
@@ -42,41 +43,77 @@ public class GamePanel extends JPanel {
     private void loadDimensions(String boardSize) {
         int m = gameBoard.getM();
         int n = gameBoard.getN();
-        sizeOfOneEle = (580 - 40) / n;
+        if(n == 2) {
+            sizeOfOneEle = 220;
+            default_dy = 60;
+        } else {
+            sizeOfOneEle = (580 - 40) / n;
+            default_dy = 20;
+        }
+        objectSize = sizeOfOneEle/4;
         default_dx = (970 - sizeOfOneEle * m) / 2;
-        default_dy = 20;
     }
 
     private void generateGameBoard() {
         int m = gameBoard.getM();
         int n = gameBoard.getN();
 
-        // Tạo các đường ngang và dọc
+        // Tạo các chấm (Dot)
+        for (int i = 0; i <= n; i++) {
+            for (int j = 0; j <= m; j++) {
+                this.add(new Dot(
+                        default_dx + j * sizeOfOneEle - objectSize/2, // Tọa độ x căn giữa giao điểm
+                        default_dy + i * sizeOfOneEle - objectSize/2, // Tọa độ y căn giữa giao điểm
+                        objectSize, // Đường kính Dot
+                        objectSize // Đường kính Dot
+                ));
+            }
+        }
+
+        // Tạo các đường ngang và dọc (Line)
         for (int i = 0; i < 2 * n + 1; i++) {
             int x = i / 2;
             if (i % 2 == 0) {
+                // Đường ngang
                 for (int j = 0; j < m; j++) {
-                    Line line = new Line(default_dx + sizeOfOneEle * j + 15, default_dy + x * sizeOfOneEle,
-                            sizeOfOneEle - 20, 10, this, x, j, true);
+                    Line line = new Line(
+                            default_dx + sizeOfOneEle * j, // Tọa độ x bắt đầu từ Dot
+                            default_dy + x * sizeOfOneEle - objectSize / 2, // Tọa độ y căn giữa giữa các Dot
+                            sizeOfOneEle, // Chiều dài bằng khoảng cách giữa 2 Dot
+                            objectSize, // Chiều rộng dựa trên objectSize
+                            this, x, j, true
+                    );
                     this.add(line);
                 }
             } else {
+                // Đường dọc
                 for (int j = 0; j <= m; j++) {
-                    Line line = new Line(default_dx + sizeOfOneEle * j, default_dy + x * sizeOfOneEle + 15,
-                            10, sizeOfOneEle - 20, this, x, j, false);
+                    Line line = new Line(
+                            default_dx + sizeOfOneEle * j - objectSize / 2, // Tọa độ x căn giữa giữa các Dot
+                            default_dy + x * sizeOfOneEle, // Tọa độ y bắt đầu từ Dot
+                            objectSize, // Chiều rộng dựa trên objectSize
+                            sizeOfOneEle, // Chiều dài bằng khoảng cách giữa 2 Dot
+                            this, x, j, false
+                    );
                     this.add(line);
                 }
-            }
-        }
-        // Tạo các chấm
-        for (int i = 0; i <= n; i++) {
-            for (int j = 0; j <= m; j++) {
-                this.add(new Dot(default_dx + j * sizeOfOneEle - 5, default_dy + i * sizeOfOneEle - 5, 20, 20));
             }
         }
 
         this.revalidate();
         this.repaint();
+    }
+
+    public void bringToFront(Line line) {
+        setComponentZOrder(line, 0); // Đặt Line ở vị trí z-order thấp nhất (hiển thị trên cùng)
+        revalidate();
+        repaint();
+    }
+
+    public void bringToBack(Line line) {
+        setComponentZOrder(line, getComponentCount() - 1); // Đặt Line ở vị trí z-order thấp nhất (hiển thị trên cùng)
+        revalidate();
+        repaint();
     }
 
     public void applyMove(Move move, boolean isFirstPlayer) {
@@ -99,6 +136,7 @@ public class GamePanel extends JPanel {
 
         // Kiểm tra xem trò chơi đã kết thúc chưa
         if (gameBoard.isGameOver()) {
+            Panel.isFirstPlayerTurn = true;
             // Vô hiệu hóa bảng chơi
             setEnabled(false);
             for (Component comp : getComponents()) {
@@ -144,6 +182,7 @@ public class GamePanel extends JPanel {
                         line.getCol() == move.getCol() &&
                         line.isHorizontal() == move.isHorizontal()) {
                     line.setSelected(true, true, isFirstPlayer); // Sử dụng isFirstPlayer được truyền vào
+                    bringToFront(line); // Đưa Line lên trên cùng
                     line.repaint();
                     break;
                 }
