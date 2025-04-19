@@ -120,6 +120,7 @@ public class GamePanel extends JPanel {
         boolean scored = gameBoard.applyMove(move);
         if (scored) {
             // Cập nhật điểm số dựa trên GameBoard
+            SoundManager.playSound("res/sounds/complete_square.wav");
             Panel.firstPlayerScore = gameBoard.getFirstPlayerScore();
             Panel.secondPlayerScore = gameBoard.getSecondPlayerScore();
             panel.updatePlayerScoreLabel();

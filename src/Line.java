@@ -56,6 +56,7 @@ public class Line extends JPanel {
                     Move move = new Move(col, row, isHorizontalLine);
                     gamePanel.bringToFront(Line.this); // Đưa Line lên trên cùng khi click
                     gamePanel.applyMove(move, isFirstPlayer); // Truyền thông tin người chơi
+                    SoundManager.playSound("res/sounds/pop_sound.wav");
                     repaint();
                 }
             }

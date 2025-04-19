@@ -103,6 +103,7 @@ public class Panel extends JPanel {
             public void mousePressed(MouseEvent e) {
                 button.setLocation(button.getX(), button.getY() + 5);
                 button.repaint();
+                SoundManager.playSound("res/sounds/click.wav");
             }
 
             @Override

@@ -68,6 +68,7 @@ public class MainMenuScreen extends JPanel {
             public void mousePressed(MouseEvent e) {
                 button.setLocation(button.getX(), button.getY() + 5); // Dịch xuống 2px khi nhấn
                 button.repaint();
+                SoundManager.playSound("res/sounds/click.wav");
             }
 
             @Override
