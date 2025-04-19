@@ -11,10 +11,14 @@ public class GameOverScreen extends JPanel {
     private String ketqua = "";
     private String boardSize;
     private App app;
+    private boolean onePlayerMode; // Lưu chế độ chơi
+    private String difficulty;
 
-    public GameOverScreen(int scorePlayer1, int scorePlayer2, String boardSize, App app) {
+    public GameOverScreen(int scorePlayer1, int scorePlayer2, String boardSize, App app, boolean onePlayerMode, String difficulty) {
         this.boardSize = boardSize;
         this.app = app;
+        this.onePlayerMode = onePlayerMode; // Lưu chế độ chơi
+        this.difficulty = difficulty; // Lưu độ khó
 
         setLayout(null);
         setBackground(Color.BLACK);
@@ -90,7 +94,7 @@ public class GameOverScreen extends JPanel {
 
         // Sự kiện "Chơi lại"
         playAgainIcon.addActionListener(e -> {
-            Panel newGamePanel = new Panel(app.screen_width, app.screen_height, app);
+            Panel newGamePanel = new Panel(app.screen_width, app.screen_height, app, boardSize, onePlayerMode, difficulty);
             app.mainPanel.add(newGamePanel, "Game");
             app.showScreen("Game");
         });

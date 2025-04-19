@@ -22,7 +22,7 @@ public class App extends JFrame {
         SettingsGame settings = new SettingsGame(this);
         Panel gamePanel = new Panel(screen_width, screen_height, this);
         // Khởi tạo GameOverScreen với điểm số mặc định (sẽ được cập nhật sau)
-        GameOverScreen gameOverScreen = new GameOverScreen(0, 0, "Medium", this);
+        GameOverScreen gameOverScreen = new GameOverScreen(0, 0, "Medium", this,true , "Easy");
 
         mainPanel.add(mainMenu, "MainMenu");
         mainPanel.add(settings, "Settings");

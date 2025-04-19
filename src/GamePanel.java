@@ -14,9 +14,15 @@ public class GamePanel extends JPanel {
     private String boardSize; // Lưu kích thước bảng
     private App app; // Tham chiếu đến App để chuyển màn hình
 
+    private boolean onePlayerMode; // Thêm biến này để lưu chế độ chơi
+    private String difficulty; // Thêm biến này để lưu độ khó
+
     public GamePanel(String boardSize, Panel panel, boolean onePlayerMode, String difficulty, App app) {
         this.panel = panel;
         this.app = app;
+        this.boardSize = boardSize;
+        this.onePlayerMode = onePlayerMode; // Lưu chế độ chơi
+        this.difficulty = difficulty;
         this.gameBoard = new GameBoard(boardSize);
 
         // Select correct bot based on difficulty
@@ -145,7 +151,7 @@ public class GamePanel extends JPanel {
 
             // Cập nhật GameOverScreen với điểm số mới
             app.mainPanel.remove(app.mainPanel.getComponentCount() - 1); // Xóa GameOverScreen cũ
-            GameOverScreen gameOverScreen = new GameOverScreen(Panel.firstPlayerScore, Panel.secondPlayerScore, boardSize, app);
+            GameOverScreen gameOverScreen = new GameOverScreen(Panel.firstPlayerScore, Panel.secondPlayerScore, boardSize, app,onePlayerMode,difficulty);
             app.mainPanel.add(gameOverScreen, "GameOverScreen");
             app.showScreen("GameOverScreen");
             return;

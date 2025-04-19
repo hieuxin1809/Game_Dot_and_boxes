@@ -55,8 +55,8 @@ public class SettingsGame extends JPanel {
         createButton(backButton, "res/images/back.png",56,56);
         this.add(backButton);
 
-        player1Label = new JLabel(playerIcon);
-        player2Label = new JLabel(computerIcon);
+        player1Label = new JLabel(new ImageIcon(playerIcon.getImage().getScaledInstance(80, 80, Image.SCALE_SMOOTH)));
+        player2Label = new JLabel(new ImageIcon(computerIcon.getImage().getScaledInstance(80, 80, Image.SCALE_SMOOTH)));
 
         player1Label.setBounds(420, 200, 80, 80);
         player2Label.setBounds(520, 200, 80, 80);
@@ -137,11 +137,11 @@ public class SettingsGame extends JPanel {
             label.setText(options[playersIndex]);
             // Cập nhật hình ảnh người chơi
             if (playersIndex == 0) { // 1 Player: Player vs Computer
-                player1Label.setIcon(playerIcon);
-                player2Label.setIcon(computerIcon);
+                player1Label.setIcon(getScaledIcon(playerIcon, 80, 80));
+                player2Label.setIcon(getScaledIcon(computerIcon, 80, 80));
             } else { // 2 Players: Player vs Player
-                player1Label.setIcon(playerIcon);
-                player2Label.setIcon(playerIcon);
+                player1Label.setIcon(getScaledIcon(playerIcon, 80, 80));
+                player2Label.setIcon(getScaledIcon(playerIcon, 80, 80));
             }
         } else if (label == difficultyLabel) {
             difficultyIndex = (difficultyIndex + direction + options.length) % options.length;
@@ -166,6 +166,11 @@ public class SettingsGame extends JPanel {
     public String getDifficulty() {
         return difficultyOptions[difficultyIndex];
     }
+    private ImageIcon getScaledIcon(ImageIcon icon, int width, int height) {
+        Image img = icon.getImage().getScaledInstance(width, height, Image.SCALE_SMOOTH);
+        return new ImageIcon(img);
+    }
+
 
 }
 
