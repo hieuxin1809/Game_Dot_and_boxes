@@ -21,7 +21,9 @@ public class GamePanel extends JPanel {
 
         // Select correct bot based on difficulty
         if (difficulty.equals("Hard")) {
-            this.bot = new AlphaBetaBot(); // Use AlphaBetaBot for hard difficulty
+            this.bot = new HardAlphaBetaBot(); // Use AlphaBetaBot for hard difficulty
+        } else if (difficulty.equals("Medium")) {
+            this.bot = new MediumAlphaBetaBot(); // Use AlphaBetaBot for hard difficulty
         } else {
             this.bot = new GreedyBot(); // Use GreedyBot for medium difficulty
         }

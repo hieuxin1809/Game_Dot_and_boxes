@@ -275,4 +275,5 @@ public class GameBoard {
         }
         return true; // Tất cả ô vuông đã được kích hoạt, trò chơi kết thúc
     }
+
 }
