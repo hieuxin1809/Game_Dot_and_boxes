@@ -96,7 +96,7 @@ public class SettingsPanel extends JPanel {
                 // Dịch nút xuống khi nhấn chuột (thay đổi vị trí không cần thiết)
                 button.setIcon(new ImageIcon(buttonImageIcon.getImage().getScaledInstance(width + 20, height + 20, Image.SCALE_SMOOTH)));
                 button.repaint();  // Cập nhật giao diện
-                SoundManager.playSound("res/sounds/coin.wav");
+                SoundManager.playSound("res/sounds/click.wav");
             }
     
             @Override
