@@ -23,9 +23,9 @@ public class GamePanel extends JPanel {
         if (difficulty.equals("Hard")) {
             this.bot = new HardAlphaBetaBot(); // Use AlphaBetaBot for hard difficulty
         } else if (difficulty.equals("Medium")) {
-            this.bot = new MediumAlphaBetaBot(); // Use AlphaBetaBot for hard difficulty
+            this.bot = new MediumAlphaBetaBot(); // Use AlphaBetaBot for medium difficulty
         } else {
-            this.bot = new GreedyBot(); // Use GreedyBot for medium difficulty
+            this.bot = new GreedyBot(); // Use GreedyBot for easy difficulty
         }
 
         this.setBackground(Color.WHITE);
@@ -38,6 +38,7 @@ public class GamePanel extends JPanel {
         loadDimensions(boardSize);
         generateGameBoard();
     }
+
     public GamePanel(String boardSize, Panel panel, App app) {
         this(boardSize, panel, true, "Easy", app);
     }
@@ -45,14 +46,14 @@ public class GamePanel extends JPanel {
     private void loadDimensions(String boardSize) {
         int m = gameBoard.getM();
         int n = gameBoard.getN();
-        if(n == 2) {
+        if (n == 2) {
             sizeOfOneEle = 220;
             default_dy = 60;
         } else {
             sizeOfOneEle = (580 - 40) / n;
             default_dy = 20;
         }
-        objectSize = sizeOfOneEle/4;
+        objectSize = sizeOfOneEle / 4;
         default_dx = (970 - sizeOfOneEle * m) / 2;
     }
 
@@ -64,8 +65,8 @@ public class GamePanel extends JPanel {
         for (int i = 0; i <= n; i++) {
             for (int j = 0; j <= m; j++) {
                 this.add(new Dot(
-                        default_dx + j * sizeOfOneEle - objectSize/2, // Tọa độ x căn giữa giao điểm
-                        default_dy + i * sizeOfOneEle - objectSize/2, // Tọa độ y căn giữa giao điểm
+                        default_dx + j * sizeOfOneEle - objectSize / 2, // Tọa độ x căn giữa giao điểm
+                        default_dy + i * sizeOfOneEle - objectSize / 2, // Tọa độ y căn giữa giao điểm
                         objectSize, // Đường kính Dot
                         objectSize // Đường kính Dot
                 ));
@@ -83,7 +84,7 @@ public class GamePanel extends JPanel {
                             default_dy + x * sizeOfOneEle - objectSize / 2, // Tọa độ y căn giữa giữa các Dot
                             sizeOfOneEle, // Chiều dài bằng khoảng cách giữa 2 Dot
                             objectSize, // Chiều rộng dựa trên objectSize
-                            this, x, j, true
+                            this , x, j, true
                     );
                     this.add(line);
                 }
@@ -113,12 +114,16 @@ public class GamePanel extends JPanel {
     }
 
     public void bringToBack(Line line) {
-        setComponentZOrder(line, getComponentCount() - 1); // Đặt Line ở vị trí z-order thấp nhất (hiển thị trên cùng)
+        setComponentZOrder(line, getComponentCount() - 1); // Đặt Line ở vị trí z-order cao nhất (hiển thị dưới cùng)
         revalidate();
         repaint();
     }
 
     public void applyMove(Move move, boolean isFirstPlayer) {
+        if (isAnyAnimationRunning()) {
+            return; // Không xử lý nước đi nếu có hiệu ứng đang chạy
+        }
+
         boolean scored = gameBoard.applyMove(move);
         if (scored) {
             // Cập nhật điểm số dựa trên GameBoard
@@ -133,6 +138,52 @@ public class GamePanel extends JPanel {
         // Cập nhật trạng thái cạnh được chọn và màu sắc
         updateLinesForMove(move, isFirstPlayer);
 
+        // Không cập nhật nhãn hoặc gọi bot ngay, đợi hiệu ứng hoàn tất
+        repaint();
+        revalidate();
+    }
+
+    private void updateLinesForMove(Move move, boolean isFirstPlayer) {
+        // Đặt tất cả các Line không phải là nước đi mới nhất về trạng thái không phải mới nhất
+        for (Component comp : getComponents()) {
+            if (comp instanceof Line) {
+                Line line = (Line) comp;
+                line.setLatestMove(false);
+            }
+        }
+
+        // Tìm và cập nhật Line tương ứng với nước đi mới
+        for (Component comp : getComponents()) {
+            if (comp instanceof Line) {
+                Line line = (Line) comp;
+                if (line.getRow() == move.getRow() &&
+                        line.getCol() == move.getCol() &&
+                        line.isHorizontal() == move.isHorizontal()) {
+                    line.setSelected(true, true, isFirstPlayer); // Kích hoạt hiệu ứng
+                    bringToFront(line); // Đưa Line lên trên cùng
+                    line.repaint();
+                    break;
+                }
+            }
+        }
+
+        // Lưu nước đi mới nhất
+        latestMove = move;
+    }
+
+    public boolean isAnyAnimationRunning() {
+        for (Component comp : getComponents()) {
+            if (comp instanceof Line) {
+                Line line = (Line) comp;
+                if (line.isAnimationRunning()) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public void onAnimationComplete() {
         // Cập nhật nhãn lượt chơi
         panel.updatePlayerTurnLabel();
 
@@ -153,46 +204,20 @@ public class GamePanel extends JPanel {
             return;
         }
 
-        repaint();
-        revalidate();
-
-        // Nếu đến lượt người chơi thứ hai (bot), để bot tự động đi
+        // Nếu đến lượt bot, để bot tự động đi
         if (Panel.isAgainstBot && !Panel.isFirstPlayerTurn) {
             SwingUtilities.invokeLater(() -> {
-                Move botMove = bot.getBestMove(gameBoard);
-                if (botMove != null) {
-                    applyMove(botMove, false); // Bot là người chơi 2
+                if (!isAnyAnimationRunning()) {
+                    Move botMove = bot.getBestMove(gameBoard);
+                    if (botMove != null) {
+                        applyMove(botMove, false); // Bot là người chơi 2
+                    }
                 }
             });
         }
-    }
 
-    private void updateLinesForMove(Move move, boolean isFirstPlayer) {
-        // Đặt tất cả các Line không phải là nước đi mới nhất về trạng thái không phải mới nhất
-        for (Component comp : getComponents()) {
-            if (comp instanceof Line) {
-                Line line = (Line) comp;
-                line.setLatestMove(false);
-            }
-        }
-
-        // Tìm và cập nhật Line tương ứng với nước đi mới
-        for (Component comp : getComponents()) {
-            if (comp instanceof Line) {
-                Line line = (Line) comp;
-                if (line.getRow() == move.getRow() &&
-                        line.getCol() == move.getCol() &&
-                        line.isHorizontal() == move.isHorizontal()) {
-                    line.setSelected(true, true, isFirstPlayer); // Sử dụng isFirstPlayer được truyền vào
-                    bringToFront(line); // Đưa Line lên trên cùng
-                    line.repaint();
-                    break;
-                }
-            }
-        }
-
-        // Lưu nước đi mới nhất
-        latestMove = move;
+        repaint();
+        revalidate();
     }
 
     @Override

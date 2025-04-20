@@ -5,6 +5,8 @@ import java.awt.geom.Area;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Rectangle2D;
 import javax.swing.*;
+import java.util.Timer;
+import java.util.TimerTask;
 
 public class Line extends JPanel {
     private boolean isClicked = false;
@@ -14,8 +16,11 @@ public class Line extends JPanel {
     private int row;
     private int col;
     private GamePanel gamePanel;
-    private boolean isFirstPlayer; // Lưu người chơi thực hiện nước đi
-    private boolean isLatestMove; // Xác định xem đây có phải là nước đi mới nhất
+    private boolean isFirstPlayer;
+    private boolean isLatestMove;
+    private float fillProgress = 0.0f; // Tiến trình tô màu (0.0 đến 1.0)
+    private Timer animationTimer; // Timer cho hiệu ứng
+    private boolean isAnimationRunning = false; // Trạng thái hiệu ứng
 
     public Line(int positionX, int positionY, int width, int height, GamePanel gamePanel, int row, int col, boolean isHorizontalLine) {
         this.gamePanel = gamePanel;
@@ -23,23 +28,23 @@ public class Line extends JPanel {
         this.col = col;
         this.isHorizontalLine = isHorizontalLine;
         this.setBounds(positionX, positionY, width, height);
-        this.setOpaque(false); // Đặt nền trong suốt để hiển thị GamePanel bên dưới
+        this.setOpaque(false);
         this.isFirstPlayer = Panel.isFirstPlayerTurn;
 
         // Lắng nghe sự kiện chuột
         this.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseEntered(MouseEvent e) {
-                if (!isSelected) { // Chỉ đưa lên khi chưa được chọn
+                if (!isSelected) {
                     isHovered = true;
-                    gamePanel.bringToFront(Line.this); // Đưa Line lên trên cùng khi hover
+                    gamePanel.bringToFront(Line.this);
                     repaint();
                 }
             }
 
             @Override
             public void mouseExited(MouseEvent e) {
-                if(!isSelected) {
+                if (!isSelected) {
                     isHovered = false;
                     gamePanel.bringToBack(Line.this);
                     repaint();
@@ -48,21 +53,43 @@ public class Line extends JPanel {
 
             @Override
             public void mousePressed(MouseEvent e) {
-                if (!isSelected) { // Chỉ xử lý khi chưa được chọn
+                if (!isSelected && !gamePanel.isAnyAnimationRunning()) { // Kiểm tra không có hiệu ứng đang chạy
                     isClicked = true;
                     isSelected = true;
-                    isFirstPlayer = gamePanel.getGameBoard().isFirstPlayerTurn(); // Lưu người chơi hiện tại
-                    isLatestMove = true; // Đánh dấu là nước đi mới nhất
+                    isFirstPlayer = gamePanel.getGameBoard().isFirstPlayerTurn();
+                    isLatestMove = true;
                     Move move = new Move(col, row, isHorizontalLine);
-                    gamePanel.bringToFront(Line.this); // Đưa Line lên trên cùng khi click
-                    gamePanel.applyMove(move, isFirstPlayer); // Truyền thông tin người chơi
-                    repaint();
+                    gamePanel.bringToFront(Line.this);
+                    gamePanel.applyMove(move, isFirstPlayer);
+                    startFillAnimation();
                 }
             }
         });
 
-        // Kiểm tra trạng thái ban đầu từ GameBoard
         updateSelectionStatus();
+    }
+
+    // Bắt đầu hiệu ứng tô màu
+    private void startFillAnimation() {
+        fillProgress = 0.0f;
+        isAnimationRunning = true;
+        if (animationTimer != null) {
+            animationTimer.cancel();
+        }
+        animationTimer = new Timer();
+        animationTimer.scheduleAtFixedRate(new TimerTask() {
+            @Override
+            public void run() {
+                fillProgress += 0.075f; // Tăng tiến trình
+                if (fillProgress >= 1.0f) {
+                    fillProgress = 1.0f;
+                    isAnimationRunning = false;
+                    animationTimer.cancel();
+                    gamePanel.onAnimationComplete(); // Thông báo khi hiệu ứng hoàn tất
+                }
+                repaint();
+            }
+        }, 0, 20); // Cập nhật mỗi 20ms
     }
 
     public void setSelected(boolean selected, boolean isLatest, boolean isFirstPlayer) {
@@ -70,6 +97,15 @@ public class Line extends JPanel {
         this.isClicked = selected;
         this.isLatestMove = isLatest;
         this.isFirstPlayer = isFirstPlayer;
+        if (selected && isLatest && !isAnimationRunning) {
+            startFillAnimation(); // Kích hoạt hiệu ứng cho nước đi mới nhất
+        } else if (selected) {
+            fillProgress = 1.0f; // Tô đầy ngay nếu không phải nước đi mới nhất
+            isAnimationRunning = false;
+        } else {
+            fillProgress = 0.0f;
+            isAnimationRunning = false;
+        }
         updateSelectionStatus();
         repaint();
     }
@@ -98,50 +134,64 @@ public class Line extends JPanel {
         // Xác định màu sắc
         if (isClicked || isSelected) {
             if (isLatestMove) {
-                // Màu đỏ cho người chơi 1, màu xanh cho người chơi 2
                 g2d.setColor(Color.GRAY);
             } else {
-                // Các nước đi cũ hiển thị màu xám
                 g2d.setColor(Color.LIGHT_GRAY);
             }
         } else if (isHovered) {
             g2d.setColor(isFirstPlayer ? new Color(255, 0, 0) : new Color(0, 0, 255));
         } else {
-            g2d.setColor(new Color(250, 250, 250, 255)); // Trong suốt
+            g2d.setColor(new Color(250, 250, 250, 255));
         }
 
-        // Vẽ hình dạng tùy chỉnh nếu không trong suốt
+        // Vẽ hình dạng tùy chỉnh
         if (g2d.getColor().getAlpha() != 0) {
             Area lineArea;
-            if (isHorizontalLine) {
-                // Tạo hình chữ nhật chính
-                Rectangle2D rect = new Rectangle2D.Double(0, 0, getWidth(), getHeight());
-                lineArea = new Area(rect);
-
-                // Tạo hai hình tròn ở hai đầu để trừ đi (lõm nửa hình tròn)
-                double diameter = getHeight(); // Đường kính bằng chiều rộng của Line (height)
-                Ellipse2D circleLeft = new Ellipse2D.Double(-diameter / 2, 0, diameter, diameter);
-                Ellipse2D circleRight = new Ellipse2D.Double(getWidth() - diameter / 2, 0, diameter, diameter);
-
-                // Trừ hai hình tròn khỏi hình chữ nhật
-                lineArea.subtract(new Area(circleLeft));
-                lineArea.subtract(new Area(circleRight));
+            if (!isSelected && !isClicked) {
+                // Vẽ toàn bộ hình dạng khi chưa chọn
+                if (isHorizontalLine) {
+                    Rectangle2D rect = new Rectangle2D.Double(0, 0, getWidth(), getHeight());
+                    lineArea = new Area(rect);
+                    double diameter = getHeight();
+                    Ellipse2D circleLeft = new Ellipse2D.Double(-diameter / 2, 0, diameter, diameter);
+                    Ellipse2D circleRight = new Ellipse2D.Double(getWidth() - diameter / 2, 0, diameter, diameter);
+                    lineArea.subtract(new Area(circleLeft));
+                    lineArea.subtract(new Area(circleRight));
+                } else {
+                    Rectangle2D rect = new Rectangle2D.Double(0, 0, getWidth(), getHeight());
+                    lineArea = new Area(rect);
+                    double diameter = getWidth();
+                    Ellipse2D circleTop = new Ellipse2D.Double(0, -diameter / 2, diameter, diameter);
+                    Ellipse2D circleBottom = new Ellipse2D.Double(0, getHeight() - diameter / 2, diameter, diameter);
+                    lineArea.subtract(new Area(circleTop));
+                    lineArea.subtract(new Area(circleBottom));
+                }
             } else {
-                // Tạo hình chữ nhật chính cho đường dọc
-                Rectangle2D rect = new Rectangle2D.Double(0, 0, getWidth(), getHeight());
-                lineArea = new Area(rect);
-
-                // Tạo hai hình tròn ở đầu trên và dưới
-                double diameter = getWidth(); // Đường kính bằng chiều rộng của Line (width)
-                Ellipse2D circleTop = new Ellipse2D.Double(0, -diameter / 2, diameter, diameter);
-                Ellipse2D circleBottom = new Ellipse2D.Double(0, getHeight() - diameter / 2, diameter, diameter);
-
-                // Trừ hai hình tròn khỏi hình chữ nhật
-                lineArea.subtract(new Area(circleTop));
-                lineArea.subtract(new Area(circleBottom));
+                // Logic hiện tại cho trạng thái đã chọn
+                if (isHorizontalLine) {
+                    double fillWidth = getWidth() * fillProgress;
+                    Rectangle2D rect = new Rectangle2D.Double(0, 0, fillWidth, getHeight());
+                    lineArea = new Area(rect);
+                    double diameter = getHeight();
+                    Ellipse2D circleLeft = new Ellipse2D.Double(-diameter / 2, 0, diameter, diameter);
+                    Ellipse2D circleRight = new Ellipse2D.Double(fillWidth - diameter / 2, 0, diameter, diameter);
+                    lineArea.subtract(new Area(circleLeft));
+                    if (fillProgress >= 1.0f) {
+                        lineArea.subtract(new Area(circleRight));
+                    }
+                } else {
+                    double fillHeight = getHeight() * fillProgress;
+                    Rectangle2D rect = new Rectangle2D.Double(0, 0, getWidth(), fillHeight);
+                    lineArea = new Area(rect);
+                    double diameter = getWidth();
+                    Ellipse2D circleTop = new Ellipse2D.Double(0, -diameter / 2, diameter, diameter);
+                    Ellipse2D circleBottom = new Ellipse2D.Double(0, fillHeight - diameter / 2, diameter, diameter);
+                    lineArea.subtract(new Area(circleTop));
+                    if (fillProgress >= 1.0f) {
+                        lineArea.subtract(new Area(circleBottom));
+                    }
+                }
             }
-
-            // Vẽ hình dạng
             g2d.fill(lineArea);
         }
     }
@@ -160,6 +210,13 @@ public class Line extends JPanel {
 
     public void setLatestMove(boolean latest) {
         this.isLatestMove = latest;
+        if (latest && !isAnimationRunning) {
+            startFillAnimation();
+        }
         repaint();
+    }
+
+    public boolean isAnimationRunning() {
+        return isAnimationRunning;
     }
 }
