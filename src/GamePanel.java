@@ -203,7 +203,6 @@ public class GamePanel extends JPanel {
             for (Component comp : getComponents()) {
                 comp.setEnabled(false);
             }
-
             // Cập nhật GameOverScreen
             app.mainPanel.remove(app.mainPanel.getComponentCount() - 1);
             GameOverScreen gameOverScreen = new GameOverScreen(
