@@ -151,6 +151,8 @@ public class SettingsGame extends JPanel {
             public void mousePressed(MouseEvent e) {
                 button.setLocation(button.getX(), button.getY() + 5); // Move down 5px when pressed
                 button.repaint();
+                SoundManager.playSound("res/sounds/click.wav");
+
             }
 
             @Override

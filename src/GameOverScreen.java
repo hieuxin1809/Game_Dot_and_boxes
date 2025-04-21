@@ -35,15 +35,17 @@ public class GameOverScreen extends JPanel {
         gbc.anchor = GridBagConstraints.CENTER;
 
         if (scorePlayer1 > scorePlayer2) {
-            ketqua = "Người chơi 1 thắng!";
+            SoundManager.playSound("res/sounds/player1_win.wav");
+            ketqua = "Player 1 win";
         } else if (scorePlayer1 < scorePlayer2) {
-            ketqua = "Người chơi 2 thắng!";
+            SoundManager.playSound("res/sounds/bot_win.wav");
+            ketqua = "Player 2 win";
         } else {
-            ketqua = "Hoà!";
+            ketqua = "Peace!";
         }
 
         // Game Over Label
-        JLabel gameOverLabel = new JLabel("KẾT THÚC");
+        JLabel gameOverLabel = new JLabel("END GAMEGAME");
         gameOverLabel.setFont(new Font("Arial", Font.BOLD, 48));
         gameOverLabel.setForeground(Color.WHITE);
         gbc.gridx = 0;
@@ -273,7 +275,7 @@ public class GameOverScreen extends JPanel {
             public void mousePressed(MouseEvent e) {
                 button.setLocation(button.getX(), button.getY() + 5);
                 button.repaint();
-                playSound("res/sounds/coin.wav");
+                playSound("res/sounds/click.wav");
             }
 
             @Override
