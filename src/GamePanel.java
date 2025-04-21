@@ -151,7 +151,7 @@ public class GamePanel extends JPanel {
 
             // Cập nhật GameOverScreen với điểm số mới
             app.mainPanel.remove(app.mainPanel.getComponentCount() - 1); // Xóa GameOverScreen cũ
-            GameOverScreen gameOverScreen = new GameOverScreen(Panel.firstPlayerScore, Panel.secondPlayerScore, boardSize, app,onePlayerMode,difficulty);
+            GameOverScreen gameOverScreen = new GameOverScreen(Panel.firstPlayerScore, Panel.secondPlayerScore, boardSize, app, onePlayerMode, difficulty,panel.firstPlayerHuman);
             app.mainPanel.add(gameOverScreen, "GameOverScreen");
             app.showScreen("GameOverScreen");
             return;
@@ -160,14 +160,17 @@ public class GamePanel extends JPanel {
         repaint();
         revalidate();
 
-        // Nếu đến lượt người chơi thứ hai (bot), để bot tự động đi
-        if (Panel.isAgainstBot && !Panel.isFirstPlayerTurn) {
-            SwingUtilities.invokeLater(() -> {
-                Move botMove = bot.getBestMove(gameBoard);
-                if (botMove != null) {
-                    applyMove(botMove, false); // Bot là người chơi 2
-                }
-            });
+        // Kiểm tra xem máy có cần chơi tự động không
+        if (Panel.isAgainstBot) {
+            if ((Panel.isFirstPlayerTurn && !this.panel.firstPlayerHuman) ||
+                    (!Panel.isFirstPlayerTurn && !this.panel.secondPlayerIsHuman)) {
+                SwingUtilities.invokeLater(() -> {
+                    Move botMove = bot.getBestMove(gameBoard);
+                    if (botMove != null) {
+                        applyMove(botMove, Panel.isFirstPlayerTurn);
+                    }
+                });
+            }
         }
     }
 
@@ -199,6 +202,22 @@ public class GamePanel extends JPanel {
         latestMove = move;
     }
 
+    public void triggerComputerFirstMove() {
+        // Đảm bảo rằng đây là lượt của máy tính
+        if (Panel.isAgainstBot && !panel.isCurrentPlayerComputer()) {
+            return; // Không cần thực hiện nếu không phải lượt của máy tính
+        }
+
+        // Sử dụng SwingUtilities.invokeLater để đảm bảo UI đã được khởi tạo
+        SwingUtilities.invokeLater(() -> {
+            Move botMove = bot.getBestMove(gameBoard);
+            if (botMove != null) {
+                // Sử dụng Panel.isFirstPlayerTurn thay vì hardcode true
+                applyMove(botMove, Panel.isFirstPlayerTurn);
+            }
+        });
+    }
+
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -211,12 +230,26 @@ public class GamePanel extends JPanel {
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < m; j++) {
                 if (isSquareActivated[i][j]) {
-                    g.setColor(isFirstPlayerScore[i][j] ? new Color(245, 95, 130) : new Color(127, 109, 242));
+                    // Xác định người chơi đã hoàn thành ô này
+                    boolean isFirstPlayer = isFirstPlayerScore[i][j];
+
+                    if (Panel.isAgainstBot) {
+                        // Chế độ 1 người chơi: Máy tính = xanh, Người = đỏ
+                        boolean isComputer = (isFirstPlayer && !panel.firstPlayerHuman) ||
+                                (!isFirstPlayer && !panel.secondPlayerIsHuman);
+                        g.setColor(isComputer ? new Color(127, 109, 242) : new Color(245, 95, 130));
+                    } else {
+                        // Chế độ 2 người chơi: Người chơi 1 = đỏ, Người chơi 2 = xanh
+                        g.setColor(isFirstPlayer ? new Color(245, 95, 130) : new Color(127, 109, 242));
+                    }
+
                     g.fillRect(default_dx + j * sizeOfOneEle, default_dy + i * sizeOfOneEle, sizeOfOneEle, sizeOfOneEle);
                 }
             }
         }
     }
+
+
 
     public GameBoard getGameBoard() {
         return gameBoard;
