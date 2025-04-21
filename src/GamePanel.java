@@ -27,9 +27,11 @@ public class GamePanel extends JPanel {
 
         // Select correct bot based on difficulty
         if (difficulty.equals("Hard")) {
-            this.bot = new AlphaBetaBot(); // Use AlphaBetaBot for hard difficulty
+            this.bot = new HardAlphaBetaBot(); // Use AlphaBetaBot for hard difficulty
+        } else if (difficulty.equals("Medium")) {
+            this.bot = new MediumAlphaBetaBot(); // Use AlphaBetaBot for medium difficulty
         } else {
-            this.bot = new GreedyBot(); // Use GreedyBot for medium difficulty
+            this.bot = new GreedyBot(); // Use GreedyBot for easy difficulty
         }
 
         this.setBackground(Color.WHITE);
@@ -42,6 +44,7 @@ public class GamePanel extends JPanel {
         loadDimensions(boardSize);
         generateGameBoard();
     }
+
     public GamePanel(String boardSize, Panel panel, App app) {
         this(boardSize, panel, true, "Easy", app);
     }
@@ -123,6 +126,10 @@ public class GamePanel extends JPanel {
     }
 
     public void applyMove(Move move, boolean isFirstPlayer) {
+        if (isAnyAnimationRunning()) {
+            return; // Không xử lý nước đi nếu có hiệu ứng đang chạy
+        }
+
         boolean scored = gameBoard.applyMove(move);
         if (scored) {
             // Cập nhật điểm số dựa trên GameBoard
@@ -138,6 +145,52 @@ public class GamePanel extends JPanel {
         // Cập nhật trạng thái cạnh được chọn và màu sắc
         updateLinesForMove(move, isFirstPlayer);
 
+        // Không cập nhật nhãn hoặc gọi bot ngay, đợi hiệu ứng hoàn tất
+        repaint();
+        revalidate();
+    }
+
+    private void updateLinesForMove(Move move, boolean isFirstPlayer) {
+        // Đặt tất cả các Line không phải là nước đi mới nhất về trạng thái không phải mới nhất
+        for (Component comp : getComponents()) {
+            if (comp instanceof Line) {
+                Line line = (Line) comp;
+                line.setLatestMove(false);
+            }
+        }
+
+        // Tìm và cập nhật Line tương ứng với nước đi mới
+        for (Component comp : getComponents()) {
+            if (comp instanceof Line) {
+                Line line = (Line) comp;
+                if (line.getRow() == move.getRow() &&
+                        line.getCol() == move.getCol() &&
+                        line.isHorizontal() == move.isHorizontal()) {
+                    line.setSelected(true, true, isFirstPlayer); // Kích hoạt hiệu ứng
+                    bringToFront(line); // Đưa Line lên trên cùng
+                    line.repaint();
+                    break;
+                }
+            }
+        }
+
+        // Lưu nước đi mới nhất
+        latestMove = move;
+    }
+
+    public boolean isAnyAnimationRunning() {
+        for (Component comp : getComponents()) {
+            if (comp instanceof Line) {
+                Line line = (Line) comp;
+                if (line.isAnimationRunning()) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public void onAnimationComplete() {
         // Cập nhật nhãn lượt chơi
         panel.updatePlayerTurnLabel();
 
@@ -157,47 +210,21 @@ public class GamePanel extends JPanel {
             app.showScreen("GameOverScreen");
             return;
         }
-        repaint();
-        revalidate();
-        // Kiểm tra xem máy có cần chơi tự động không
-        if (Panel.isAgainstBot) {
-            if ((Panel.isFirstPlayerTurn && !this.panel.firstPlayerHuman) ||
-                    (!Panel.isFirstPlayerTurn && !this.panel.secondPlayerIsHuman)) {
-                SwingUtilities.invokeLater(() -> {
+
+        // Nếu đến lượt bot, để bot tự động đi
+        if (Panel.isAgainstBot && !Panel.isFirstPlayerTurn) {
+            SwingUtilities.invokeLater(() -> {
+                if (!isAnyAnimationRunning()) {
                     Move botMove = bot.getBestMove(gameBoard);
                     if (botMove != null) {
-                        applyMove(botMove, Panel.isFirstPlayerTurn);
+                        applyMove(botMove, false); // Bot là người chơi 2
                     }
-                });
-            }
-        }
-    }
-    private void updateLinesForMove(Move move, boolean isFirstPlayer) {
-        // Đặt tất cả các Line không phải là nước đi mới nhất về trạng thái không phải mới nhất
-        for (Component comp : getComponents()) {
-            if (comp instanceof Line) {
-                Line line = (Line) comp;
-                line.setLatestMove(false);
-            }
-        }
-
-        // Tìm và cập nhật Line tương ứng với nước đi mới
-        for (Component comp : getComponents()) {
-            if (comp instanceof Line) {
-                Line line = (Line) comp;
-                if (line.getRow() == move.getRow() &&
-                        line.getCol() == move.getCol() &&
-                        line.isHorizontal() == move.isHorizontal()) {
-                    line.setSelected(true, true, isFirstPlayer); // Sử dụng isFirstPlayer được truyền vào
-                    bringToFront(line); // Đưa Line lên trên cùng
-                    line.repaint();
-                    break;
                 }
-            }
+            });
         }
 
-        // Lưu nước đi mới nhất
-        latestMove = move;
+        repaint();
+        revalidate();
     }
 
     public void triggerComputerFirstMove() {
@@ -246,6 +273,7 @@ public class GamePanel extends JPanel {
             }
         }
     }
+
     public GameBoard getGameBoard() {
         return gameBoard;
     }
