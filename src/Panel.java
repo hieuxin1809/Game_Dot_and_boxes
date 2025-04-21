@@ -12,54 +12,46 @@ public class Panel extends JPanel {
     private JLabel secondPlayerScoreLabel;
     private App frame;
     public static boolean isAgainstBot = true;
-    public boolean firstPlayerHuman = true; // Add flag for who is the first player
-    public boolean secondPlayerIsHuman = true; // Add flag for who is the second player
+    public boolean firstPlayerHuman = true;
+    public boolean secondPlayerIsHuman = true;
 
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
     }
 
-    // Updated constructor with firstPlayerHuman parameter
-    // Updated constructor with firstPlayerHuman parameter
     public Panel(int width, int height, App frame, String boardSize, boolean onePlayerMode, String difficulty, boolean firstPlayerHuman) {
         this.setBackground(Color.WHITE);
         this.setLayout(null);
         this.frame = frame;
         this.firstPlayerHuman = firstPlayerHuman;
-
-        // In one player mode, if computer is first, second must be human
         if (onePlayerMode && !firstPlayerHuman) {
             secondPlayerIsHuman = true;
         } else if (onePlayerMode) {
-            secondPlayerIsHuman = false; // If human is first in 1 player mode, computer is second
+            secondPlayerIsHuman = false;
         } else {
-            secondPlayerIsHuman = true; // In 2 player mode, both are human
+            secondPlayerIsHuman = true;
         }
 
-        isFirstPlayerTurn = true; // Always start with the first player's turn
+        isFirstPlayerTurn = true;
         firstPlayerScore = 0;
         secondPlayerScore = 0;
 
         addComponent(width, height, frame);
 
-        // Create game panel with specified board size
         GamePanel gamePanel = new GamePanel(boardSize, this, onePlayerMode, difficulty, frame);
         gamePanel.setBounds(10, 100, 970, 580);
         this.add(gamePanel);
 
-        // If computer goes first in one player mode, trigger its move
         if (onePlayerMode && !firstPlayerHuman) {
             gamePanel.triggerComputerFirstMove();
         }
     }
 
-    // Original constructor for backward compatibility
     public Panel(int width, int height, App frame, String boardSize, boolean onePlayerMode, String difficulty) {
         this(width, height, frame, boardSize, onePlayerMode, difficulty, true);
     }
 
-    // Original constructor for backward compatibility
     public Panel(int width, int height, App frame) {
         this(width, height, frame, "Small", true, "Easy", true);
     }
@@ -142,12 +134,15 @@ public class Panel extends JPanel {
     public void updatePlayerTurnLabel() {
         // Determine correct icon based on whose turn it is and player types
         String imageUrl;
-        if (isFirstPlayerTurn) {
-            imageUrl = firstPlayerHuman ? "res/images/person_icon.png" : "res/images/computer_icon.png";
+        if (!isAgainstBot) {
+            imageUrl = isFirstPlayerTurn ? "res/images/person_icon_2.png" : "res/images/PersonIcon2.png";
         } else {
-            imageUrl = secondPlayerIsHuman ? "res/images/person_icon.png" : "res/images/computer_icon.png";
+            if (isFirstPlayerTurn) {
+                imageUrl = firstPlayerHuman ? "res/images/person_icon_2.png" : "res/images/computer_icon_2.png";
+            } else {
+                imageUrl = secondPlayerIsHuman ? "res/images/person_icon_2.png" : "res/images/computer_icon_2.png";
+            }
         }
-
         ImageIcon icon = new ImageIcon(getClass().getResource(imageUrl));
         Image img = icon.getImage().getScaledInstance(48, 48, Image.SCALE_SMOOTH);
         playerTurnLabel.setIcon(new ImageIcon(img));
@@ -170,8 +165,17 @@ public class Panel extends JPanel {
     }
 
     public void updatePlayerScoreLabel() {
-        // Update first player score label with appropriate icon (person or computer)
-        String firstPlayerIconPath = firstPlayerHuman ? "res/images/person_icon_2.png" : "res/images/computer_icon_2.png";
+        String firstPlayerIconPath;
+        String secondPlayerIconPath;
+
+        if (!isAgainstBot) {
+            firstPlayerIconPath = "res/images/person_icon_2.png";
+            secondPlayerIconPath = "res/images/PersonIcon2.png";
+        } else {
+            firstPlayerIconPath = firstPlayerHuman ? "res/images/person_icon_2.png" : "res/images/computer_icon_2.png";
+            secondPlayerIconPath = secondPlayerIsHuman ? "res/images/person_icon_2.png" : "res/images/computer_icon_2.png";
+        }
+
         ImageIcon firstPlayerImageIcon = new ImageIcon(getClass().getResource(firstPlayerIconPath));
         Image firstPlayerImg = firstPlayerImageIcon.getImage().getScaledInstance(48, 48, Image.SCALE_SMOOTH);
         firstPlayerScoreLabel.setIcon(new ImageIcon(firstPlayerImg));
@@ -183,8 +187,6 @@ public class Panel extends JPanel {
         firstPlayerScoreLabel.setBackground(Color.WHITE);
         firstPlayerScoreLabel.setFont(new Font("Arial", Font.BOLD, 26));
 
-        // Update second player score label with appropriate icon (person or computer)
-        String secondPlayerIconPath = secondPlayerIsHuman ? "res/images/person_icon_2.png" : "res/images/computer_icon_2.png";
         ImageIcon secondPlayerImageIcon = new ImageIcon(getClass().getResource(secondPlayerIconPath));
         Image secondPlayerImg = secondPlayerImageIcon.getImage().getScaledInstance(48, 48, Image.SCALE_SMOOTH);
         secondPlayerScoreLabel.setIcon(new ImageIcon(secondPlayerImg));

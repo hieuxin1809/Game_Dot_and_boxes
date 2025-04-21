@@ -34,9 +34,6 @@ public class App extends JFrame {
         this.add(mainPanel);
         this.setVisible(true);
     }
-
-    // Updated method with firstPlayerHuman parameter
-    // Updated method with firstPlayerHuman parameter
     public void startGameWithSettings(String boardSize, boolean onePlayerMode, String difficulty, boolean firstPlayerHuman) {
         // Create new game panel with the settings
         if (gamePanel != null) {
@@ -47,8 +44,6 @@ public class App extends JFrame {
         showScreen("Game");
     }
 
-
-    // Original method for backward compatibility
     public void startGameWithSettings(String boardSize, boolean onePlayerMode, String difficulty) {
         startGameWithSettings(boardSize, onePlayerMode, difficulty, true);
     }

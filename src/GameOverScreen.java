@@ -45,7 +45,7 @@ public class GameOverScreen extends JPanel {
         }
 
         // Game Over Label
-        JLabel gameOverLabel = new JLabel("END GAMEGAME");
+        JLabel gameOverLabel = new JLabel("END GAME");
         gameOverLabel.setFont(new Font("Arial", Font.BOLD, 48));
         gameOverLabel.setForeground(Color.WHITE);
         gbc.gridx = 0;

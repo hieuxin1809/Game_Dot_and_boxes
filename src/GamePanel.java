@@ -157,10 +157,8 @@ public class GamePanel extends JPanel {
             app.showScreen("GameOverScreen");
             return;
         }
-
         repaint();
         revalidate();
-
         // Kiểm tra xem máy có cần chơi tự động không
         if (Panel.isAgainstBot) {
             if ((Panel.isFirstPlayerTurn && !this.panel.firstPlayerHuman) ||
@@ -174,7 +172,6 @@ public class GamePanel extends JPanel {
             }
         }
     }
-
     private void updateLinesForMove(Move move, boolean isFirstPlayer) {
         // Đặt tất cả các Line không phải là nước đi mới nhất về trạng thái không phải mới nhất
         for (Component comp : getComponents()) {
@@ -249,9 +246,6 @@ public class GamePanel extends JPanel {
             }
         }
     }
-
-
-
     public GameBoard getGameBoard() {
         return gameBoard;
     }
