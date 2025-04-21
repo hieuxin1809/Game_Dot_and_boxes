@@ -217,7 +217,6 @@ public class GameBoard {
             System.out.println();
         }
     }
-
     private List<int[]> checkScoredSquares(int row, int col, boolean isHorizontal) {
         List<int[]> scoredSquares = new ArrayList<>();
         if (isHorizontal) {
