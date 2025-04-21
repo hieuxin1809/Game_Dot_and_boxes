@@ -84,7 +84,7 @@ public class SettingsGame extends JPanel {
         this.add(player1Label);
         this.add(player2Label);
 
-        playersLabel = createOptionPanel("Choose Players", playersOptions, 100);
+        playersLabel = createOptionPanel("Choose Players", playersOptions, 90);
         difficultyLabel = createOptionPanel("Computer Difficulty", difficultyOptions, 280);
         boardSizeLabel = createOptionPanel("Board Size", boardSizeOptions, 430);
     }

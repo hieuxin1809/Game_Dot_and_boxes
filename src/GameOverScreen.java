@@ -116,7 +116,7 @@ public class GameOverScreen extends JPanel {
             player2IconPath = !isFirstHuman ? "res/images/person_icon.png" : "res/images/computer_icon.png";
         } else {
             player1IconPath = "res/images/person_icon.png";
-            player2IconPath = "res/images/person_icon.png";
+            player2IconPath = "res/images/PersonIcon2.png";
         }
 
         // Icon lớn của người thắng
@@ -182,7 +182,7 @@ public class GameOverScreen extends JPanel {
             player2IconPath = !isFirstHuman ? "res/images/person_icon.png" : "res/images/computer_icon.png";
         } else {
             player1IconPath = "res/images/person_icon.png";
-            player2IconPath = "res/images/person_icon.png";
+            player2IconPath = "res/images/PersonIcon2.png";
         }
 
         // Hiển thị cả hai icon
@@ -227,7 +227,7 @@ public class GameOverScreen extends JPanel {
 
         // Dấu cách và dấu gạch ngang
         scoresPanel.add(Box.createHorizontalStrut(20));
-        JLabel separator = new JLabel("-");
+        JLabel separator = new JLabel("");
         separator.setFont(new Font("Arial", Font.BOLD, fontSize));
         separator.setForeground(Color.WHITE);
         scoresPanel.add(separator);
