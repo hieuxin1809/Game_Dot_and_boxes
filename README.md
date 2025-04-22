@@ -57,6 +57,29 @@
    - Mở thư mục dự án trong VS Code  
    - Mở file `App.java` hoặc `DotsAndBoxes.java`  
    - Nhấn nút ▶️ **Run** hoặc tổ hợp phím `Ctrl + F5`
+## 🛠️ Cài Đặt và Chạy Dự Án bằng IntelliJ IDEA
+
+### 1. Tải và Cài IntelliJ IDEA
+Để bắt đầu, bạn cần tải và cài đặt **IntelliJ IDEA**. Bạn có thể tải bản **Community** miễn phí từ [đây](https://www.jetbrains.com/idea/download/) (bản miễn phí nếu bạn không sử dụng bản **Ultimate**).
+
+### 2. Mở Dự Án trong IntelliJ IDEA
+
+1. Mở **IntelliJ IDEA**.
+2. Chọn **File** > **New** > **Project from Existing Sources**.
+3. Duyệt và chọn thư mục chứa mã nguồn của dự án.
+4. Chọn định dạng **Java** và nhấn **Next** cho đến khi hoàn tất.
+
+### 3. Cấu Hình SDK (nếu cần)
+
+- Nếu IntelliJ IDEA báo **SDK chưa được thiết lập**:
+  1. Vào **File** > **Project Structure** > **Project**.
+  2. Chọn **Project SDK** và thiết lập nó thành phiên bản **JDK 17** (hoặc phiên bản JDK bạn đã cài đặt trước đó).
+
+### 4. Chạy Chương Trình
+
+1. Mở file `App.java` hoặc `DotsAndBoxes.java` trong IntelliJ.
+2. Nhấn chuột phải vào file đó và chọn **Run 'App.main()'** hoặc nhấn biểu tượng **▶️** ở góc trên cùng bên phải của cửa sổ IntelliJ để chạy chương trình.
+
 
 ---
 
