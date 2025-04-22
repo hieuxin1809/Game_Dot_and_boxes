@@ -35,10 +35,23 @@ public class Line extends JPanel {
         this.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseEntered(MouseEvent e) {
-                if (!isSelected) {
-                    isHovered = true;
-                    gamePanel.bringToFront(Line.this);
-                    repaint();
+                if(Panel.isAgainstBot) {
+                    if (!isSelected && Panel.firstPlayerHuman && isFirstPlayer) {//nếu là người và người đi trước là người
+                        isHovered = true;
+                        gamePanel.bringToFront(Line.this);
+                        repaint();
+                    }
+                    if (!isSelected && !Panel.firstPlayerHuman && isFirstPlayer) {//nếu là người và người đi trước là máy
+                        isHovered = true;
+                        gamePanel.bringToFront(Line.this);
+                        repaint();
+                    }
+                } else {
+                    if (!isSelected) {
+                        isHovered = true;
+                        gamePanel.bringToFront(Line.this);
+                        repaint();
+                    }
                 }
             }
 
