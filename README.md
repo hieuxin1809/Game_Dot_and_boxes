@@ -1,7 +1,7 @@
-Dot and Boxes
+* Dot and Boxes
 Dot and Boxes là một trò chơi trí tuệ được phát triển bằng Java, chạy trên nền tảng desktop với giao diện đồ họa 2D. Người chơi sẽ lần lượt nối các dấu chấm trên lưới để tạo thành các hình vuông. Người nào tạo được nhiều ô vuông hơn sẽ chiến thắng!
 
-Mô tả trò chơi:
+* Mô tả trò chơi:
 Thể loại: Trí tuệ, chiến lược.
 Ngôn ngữ: Java
 Công cụ phát triển: Visual Studio Code
@@ -10,20 +10,18 @@ Chế độ chơi:
 Một người chơi với AI
 Hai người chơi (local)
 
-Cơ chế:
+* Cơ chế:
 Người chơi lần lượt vẽ các cạnh (ngang hoặc dọc) nối giữa hai dấu chấm liền kề.
 Ai hoàn thiện được một hình vuông sẽ được ghi điểm và đi tiếp lượt tiếp theo.
 Trò chơi kết thúc khi không còn ô nào có thể được tạo ra.
 
-Tính năng:
+* Tính năng:
 Menu chính với các tùy chọn Play, Settings, và Exit.
 Hỗ trợ âm thanh (nhạc nền, hiệu ứng bắn, phá hủy, thắng/thua).
 Màn hình chiến thắng/thua với hình ảnh xe tăng.
 AI thông minh với khả năng phát hiện, tấn công, và tránh tường.
 
-Yêu cầu hệ thống:
-Python: 3.8 hoặc cao hơn.
-Pygame: Phiên bản mới nhất (pip install pygame).
+* Yêu cầu hệ thống:
 Hệ điều hành: Windows, macOS, hoặc Linux.
 Dung lượng: Khoảng 10MB (bao gồm tài nguyên âm thanh và hình ảnh).
 
@@ -85,4 +83,4 @@ Trò chơi kết thúc khi tất cả các ô vuông được lấp đầy.
 Người chiến thắng là người có số ô vuông nhiều hơn sau khi trò chơi kết thúc.
 
 Tác giả
-Nhóm phát triển: Nhóm Ò.
+Nhóm phát triển: Nhóm 6.
