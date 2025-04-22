@@ -36,12 +36,12 @@ public class GameOverScreen extends JPanel {
 
         if (scorePlayer1 > scorePlayer2) {
             SoundManager.playSound("res/sounds/player1_win.wav");
-            ketqua = "Player 1 win";
+            ketqua = "Player 1 win!";
         } else if (scorePlayer1 < scorePlayer2) {
             SoundManager.playSound("res/sounds/bot_win.wav");
-            ketqua = "Player 2 win";
+            ketqua = "Player 2 win!";
         } else {
-            ketqua = "Peace!";
+            ketqua = "Tie!";
         }
 
         // Game Over Label
