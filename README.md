@@ -1,46 +1,46 @@
-* Dot and Boxes
-Dot and Boxes là một trò chơi trí tuệ được phát triển bằng Java, chạy trên nền tảng desktop với giao diện đồ họa 2D. Người chơi sẽ lần lượt nối các dấu chấm trên lưới để tạo thành các hình vuông. Người nào tạo được nhiều ô vuông hơn sẽ chiến thắng!
+🟦 Dots and Boxes
+Dots and Boxes là một trò chơi trí tuệ được phát triển bằng Java, chạy trên nền tảng desktop với giao diện đồ họa 2D. Người chơi sẽ lần lượt nối các dấu chấm trên lưới để tạo thành các ô vuông. Người nào tạo được nhiều ô vuông hơn sẽ giành chiến thắng!
 
-* Mô tả trò chơi:
-Thể loại: Trí tuệ, chiến lược.
+🧠 Mô tả trò chơi
+Thể loại: Trí tuệ, Chiến lược
 Ngôn ngữ: Java
 Công cụ phát triển: Visual Studio Code
-Nền tảng: Windows, macOS, Linux (yêu cầu Java JDK)
+Nền tảng: Windows / macOS / Linux (Yêu cầu Java JDK)
 Chế độ chơi:
-Một người chơi với AI
-Hai người chơi (local)
+-Một người chơi với AI
+-Hai người chơi (local)
+⚙️ Cơ chế chơi
+Người chơi thay phiên nhau vẽ các cạnh (ngang hoặc dọc) nối giữa hai dấu chấm liền kề.
+Nếu một người chơi hoàn thành một hình vuông, họ được ghi điểm và tiếp tục lượt tiếp theo.
+Trò chơi kết thúc khi tất cả các ô vuông đã được lấp đầy.
+✨ Tính năng nổi bật
+Menu chính với các tùy chọn Play, Settings và Exit
+Hỗ trợ âm thanh: nhạc nền, hiệu ứng ghi điểm, thắng/thua
+Màn hình kết thúc với hiệu ứng hình ảnh hấp dẫn
+AI thông minh: chiến lược từ dễ đến khó (Greedy, Alpha-Beta)
+Giao diện đẹp, dễ sử dụng, trải nghiệm mượt mà
 
-* Cơ chế:
-Người chơi lần lượt vẽ các cạnh (ngang hoặc dọc) nối giữa hai dấu chấm liền kề.
-Ai hoàn thiện được một hình vuông sẽ được ghi điểm và đi tiếp lượt tiếp theo.
-Trò chơi kết thúc khi không còn ô nào có thể được tạo ra.
+🖥️ Yêu cầu hệ thống
+Hệ điều hành: Windows / macOS / Linux
+Dung lượng: ~10MB (bao gồm tài nguyên âm thanh & hình ảnh)
+Java JDK: Phiên bản 17 trở lên
 
-* Tính năng:
-Menu chính với các tùy chọn Play, Settings, và Exit.
-Hỗ trợ âm thanh (nhạc nền, hiệu ứng bắn, phá hủy, thắng/thua).
-Màn hình chiến thắng/thua với hình ảnh xe tăng.
-AI thông minh với khả năng phát hiện, tấn công, và tránh tường.
+🛠️ Hướng dẫn cài đặt & chạy trong VS Code
+Cài Java JDK
+Tải tại: Oracle Java Downloads
+Cài Visual Studio Code
+Tải tại: VS Code
+Cài Extension Java
+Cài Extension Pack for Java (by Microsoft)
+Chạy chương trình
+Mở thư mục dự án trong VS Code
+Mở file App.java hoặc DotsAndBoxes.java
+Nhấn nút ▶️ Run hoặc tổ hợp phím Ctrl + F5
 
-* Yêu cầu hệ thống:
-Hệ điều hành: Windows, macOS, hoặc Linux.
-Dung lượng: Khoảng 10MB (bao gồm tài nguyên âm thanh và hình ảnh).
-
-🛠️ Cài đặt và chạy trong VS Code:
-1. Cài đặt Java:
-Tải và cài đặt Java JDK (nên dùng JDK 17 hoặc mới hơn):
-https://www.oracle.com/java/technologies/javase-downloads.html
-
-2. Cài đặt VS Code và tiện ích mở rộng:
-Cài đặt VS Code từ: https://code.visualstudio.com/
-Cài extension: Extension Pack for Java (của Microsoft)
-
-3. Chạy chương trình:
-Mở thư mục dự án trong VS Code.
-Mở file Main.java.
-Bấm nút Run (hoặc nhấn Ctrl + F5) để chạy chương trình.
-
-4. Cấu trúc thư mục:
-Đảm bảo các thư mục và file sau tồn tại:
+📂 Cấu trúc thư mục
+mathematica
+Sao chép
+Chỉnh sửa
 src/
 ├── bot/
 │   ├── BotStrategy.java
@@ -64,23 +64,20 @@ src/
 ├── SettingsPanel.java
 ├── SoundManager.java
 └── Square.java
-
-🎮 Điều khiển:
-Chuột trái: Click vào hai chấm gần nhau để nối đường kẻ.
-Chơi tiếp: Người chơi có thể tiếp tục lượt nếu hoàn thành được ô vuông.
-Kết thúc: Hiện kết quả sau khi bảng được lấp đầy.
-Thoát game: Nhấn nút đóng cửa sổ hoặc chọn "Exit" từ menu.
-
+🎮 Điều khiển
+🖱 Chuột trái: Click để nối hai chấm liền kề.
+🔁 Chơi tiếp: Khi hoàn thành một ô vuông, người chơi được chơi thêm lượt.
+❌ Thoát game: Nhấn nút đóng cửa sổ hoặc chọn "Exit" từ menu chính.
 📋 Menu chính
-Play: Bắt đầu trò chơi Dots and Boxes với chế độ người chơi hoặc đấu với máy.
-Settings: (Chưa được triển khai đầy đủ trong phiên bản hiện tại).
+Play: Bắt đầu trò chơi ở chế độ người hoặc đấu với AI.
+Settings: (Tạm thời chưa khả dụng).
+Exit: Thoát trò chơi (yêu cầu xác nhận).
+"?": Hiển thị hướng dẫn chơi với hình ảnh minh họa (instructions.png).
 
 🎯 Mục tiêu
-Hoàn thành nhiều ô vuông hơn đối thủ bằng cách nối các chấm lại với nhau.
-Người chơi sẽ lần lượt vẽ đường thẳng giữa hai chấm liền kề theo chiều ngang hoặc dọc.
-Khi vẽ được cạnh cuối cùng để tạo thành hình vuông, người chơi đó sẽ ghi điểm và được đi tiếp.
-Trò chơi kết thúc khi tất cả các ô vuông được lấp đầy.
-Người chiến thắng là người có số ô vuông nhiều hơn sau khi trò chơi kết thúc.
+Nối các chấm để tạo thành hình vuông.
+Ghi điểm bằng cách hoàn thành ô vuông.
+Người chơi có nhiều ô vuông hơn sau khi trò chơi kết thúc sẽ chiến thắng.
 
-Tác giả
-Nhóm phát triển: Nhóm 6.
+👥 Tác giả
+Nhóm phát triển: Nhóm 6
