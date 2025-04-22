@@ -24,14 +24,11 @@ public class Panel extends JPanel {
         this.setBackground(Color.WHITE);
         this.setLayout(null);
         this.frame = frame;
+        isAgainstBot = onePlayerMode;
         Panel.firstPlayerHuman = firstPlayerHuman;
         if (onePlayerMode && !firstPlayerHuman) {
             secondPlayerIsHuman = true;
-        } else if (onePlayerMode) {
-            secondPlayerIsHuman = false;
-        } else {
-            secondPlayerIsHuman = true;
-        }
+        } else secondPlayerIsHuman = !onePlayerMode;
 
         isFirstPlayerTurn = true;
         firstPlayerScore = 0;
