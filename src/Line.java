@@ -143,7 +143,11 @@ public class Line extends JPanel {
                 g2d.setColor(Color.LIGHT_GRAY);
             }
         } else if (isHovered) {
-            g2d.setColor(isFirstPlayer ? new Color(255, 0, 0) : new Color(0, 0, 255));
+            if(Panel.firstPlayerHuman) {
+                g2d.setColor(Panel.isFirstPlayerTurn ? new Color(255, 0, 0) : new Color(0, 0, 255));
+            } else {
+                g2d.setColor(Panel.isFirstPlayerTurn ? new Color(0, 0, 255) : new Color(255, 0, 0));
+            }
         } else {
             g2d.setColor(new Color(250, 250, 250, 255)); // Trong suốt
         }
