@@ -215,8 +215,8 @@ public class GamePanel extends JPanel {
 
         // Xử lý lượt bot (kết hợp cả hai phiên bản)
         if (Panel.isAgainstBot && !isAnyAnimationRunning()) {
-            if ((Panel.isFirstPlayerTurn && !panel.firstPlayerHuman) ||
-                    (!Panel.isFirstPlayerTurn && !panel.secondPlayerIsHuman)) {
+            if ((Panel.isFirstPlayerTurn && !this.panel.firstPlayerHuman) ||
+                    (!Panel.isFirstPlayerTurn && !this.panel.secondPlayerIsHuman)) {
                 SwingUtilities.invokeLater(() -> {
                     Move botMove = bot.getBestMove(gameBoard);
                     if (botMove != null) {
