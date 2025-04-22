@@ -12,7 +12,7 @@ public class Panel extends JPanel {
     private JLabel secondPlayerScoreLabel;
     private App frame;
     public static boolean isAgainstBot = true;
-    public boolean firstPlayerHuman = true;
+    public static boolean firstPlayerHuman = true;
     public boolean secondPlayerIsHuman = true;
 
     @Override
@@ -24,7 +24,7 @@ public class Panel extends JPanel {
         this.setBackground(Color.WHITE);
         this.setLayout(null);
         this.frame = frame;
-        this.firstPlayerHuman = firstPlayerHuman;
+        Panel.firstPlayerHuman = firstPlayerHuman;
         if (onePlayerMode && !firstPlayerHuman) {
             secondPlayerIsHuman = true;
         } else if (onePlayerMode) {
