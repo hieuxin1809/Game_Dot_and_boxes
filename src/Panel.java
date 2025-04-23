@@ -132,7 +132,7 @@ public class Panel extends JPanel {
         // Determine correct icon based on whose turn it is and player types
         String imageUrl;
         if (!isAgainstBot) {
-            imageUrl = isFirstPlayerTurn ? "res/images/person_icon_2.png" : "res/images/PersonIcon2.png";
+            imageUrl = isFirstPlayerTurn ? "res/images/person_icon_2.png" : "res/images/PersonIcon3.png";
         } else {
             if (isFirstPlayerTurn) {
                 imageUrl = firstPlayerHuman ? "res/images/person_icon_2.png" : "res/images/computer_icon_2.png";
@@ -167,7 +167,7 @@ public class Panel extends JPanel {
 
         if (!isAgainstBot) {
             firstPlayerIconPath = "res/images/person_icon_2.png";
-            secondPlayerIconPath = "res/images/PersonIcon2.png";
+            secondPlayerIconPath = "res/images/PersonIcon3.png";
         } else {
             firstPlayerIconPath = firstPlayerHuman ? "res/images/person_icon_2.png" : "res/images/computer_icon_2.png";
             secondPlayerIconPath = secondPlayerIsHuman ? "res/images/person_icon_2.png" : "res/images/computer_icon_2.png";
