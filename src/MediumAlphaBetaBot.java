@@ -78,6 +78,9 @@ public class MediumAlphaBetaBot implements BotStrategy {
 
     private int evaluate(GameBoard board) {
         // Hàm đánh giá đơn giản: hiệu số điểm
-        return board.getSecondPlayerScore() - board.getFirstPlayerScore();
+        if(Panel.firstPlayerHuman) {
+            return board.getSecondPlayerScore() - board.getFirstPlayerScore();
+        }
+        return board.getFirstPlayerScore() - board.getSecondPlayerScore();
     }
 }
