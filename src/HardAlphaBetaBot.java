@@ -5,7 +5,8 @@ import java.util.List;
 public class HardAlphaBetaBot implements BotStrategy {
     private static final int MAX_DEPTH_HIGH_MOVES = 4; // Độ sâu khi còn nhiều nước đi
     private static final int MAX_DEPTH_LOW_MOVES = 6; // Độ sâu khi còn ít nước đi
-    private static final int MOVE_THRESHOLD = 40; // Ngưỡng số nước đi
+    private static final int MAX_MOVE_THRESHOLD = 50; // Ngưỡng số nước đi
+    private static final int MIN_MOVE_THRESHOLD = 30; // Ngưỡng số nước đi
 
     @Override
     public Move getBestMove(GameBoard board) {
@@ -14,8 +15,10 @@ public class HardAlphaBetaBot implements BotStrategy {
             return null;
         }
 
+        int possibleMove = possibleMoves.size();
+
         // Xác định độ sâu dựa trên số nước đi còn lại
-        int maxDepth = (possibleMoves.size() > MOVE_THRESHOLD) ? MAX_DEPTH_HIGH_MOVES : MAX_DEPTH_LOW_MOVES;
+        int maxDepth = (possibleMove > MAX_MOVE_THRESHOLD) ? MAX_DEPTH_HIGH_MOVES : (possibleMove > MIN_MOVE_THRESHOLD ? MAX_DEPTH_LOW_MOVES : (MAX_DEPTH_HIGH_MOVES + MAX_DEPTH_LOW_MOVES)/2);
 
         int bestScore = Integer.MIN_VALUE;
         Move bestMove = null;
